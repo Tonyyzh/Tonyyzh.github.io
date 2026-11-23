@@ -2,11 +2,13 @@ import {carousel,droneViews,heroViews,swerveViews} from './carousel.mjs';
 import {stackAndContact} from './stack.mjs';
 import {gallery, projectMedia, powerPage} from './archive.mjs';
 import { pllArticle } from './pll.mjs';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const cssVersion = createHash('sha256').update(fs.readFileSync(path.join(root, 'assets/css/style.css'))).digest('hex').slice(0, 12);
 const projects = [
   ['drone', 'drone', '2026', 'great-lakes-2026.png'],
   ['wheelleg', 'wheelleg', 'UIUC ECE', 'wheelleg.jpg'],
@@ -65,7 +67,7 @@ for (const lang of ['en','zh']) {
     const header = '<header><a class="brand" href="'+home+'"><b>TY</b> Tony Yuan</a><nav aria-label="'+t('Navigation','导航')+'">'+[[work,'projects'],[career,'timeline'],[t('Gallery','相册'),'gallery'],[contact,'contact']].map(([label,id])=>'<a href="'+home+'#'+id+'">'+label+'</a>').join('')+'<a class="lang" lang="'+(zh?'en':'zh-CN')+'" href="'+alternate+'">'+t('中文','EN')+'</a><button type="button" class="theme-switch" aria-label="'+t('Dark mode','夜间模式')+'" title="'+t('Switch theme','切换主题')+'">☾</button></nav></header>';
     const sliderScript=file==='index.html'||file==='pages/projects/drone.html'?'<script defer src="'+assets+'/js/carousel.js"></script>':'';
     const motion = file === 'index.html' ? '<script defer src="'+assets+'/js/reveal.js"></script>' : '';
-    const html = '<!doctype html><html lang="'+(zh?'zh-CN':'en')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escape(pageTitle)+'</title><meta name="description" content="'+escape(description)+'"><script src="'+assets+'/js/theme.js"></script><link rel="stylesheet" href="'+assets+'/css/style.css">'+motion+sliderScript+'</head><body><a class="skip" href="#main">'+t('Skip to content','跳至正文')+'</a>'+header+'<main id="main">'+render({rel,assets,home})+'</main><footer><span>© 2026 Tony Yuan</span><a href="#main">'+t('Back to top','回到顶部')+'</a></footer></body></html>';
+    const html = '<!doctype html><html lang="'+(zh?'zh-CN':'en')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escape(pageTitle)+'</title><meta name="description" content="'+escape(description)+'"><script src="'+assets+'/js/theme.js"></script><link rel="stylesheet" href="'+assets+'/css/style.css?v='+cssVersion+'">'+motion+sliderScript+'</head><body><a class="skip" href="#main">'+t('Skip to content','跳至正文')+'</a>'+header+'<main id="main">'+render({rel,assets,home})+'</main><footer><span>© 2026 Tony Yuan</span><a href="#main">'+t('Back to top','回到顶部')+'</a></footer></body></html>';
     fs.mkdirSync(path.dirname(path.join(root,target)),{recursive:true});
     fs.writeFileSync(path.join(root,target),html.replaceAll('><','>\n<'));
   }
