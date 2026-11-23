@@ -1,171 +1,192 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catapult Hero Robot - Yuan Zehao</title>
-
-  <script>
-    const savedTheme = localStorage.getItem('theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  </script>
-
-  <link rel="stylesheet" href="../../assets/css/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wheelleg Balance Robot | Tony Yuan</title>
+<meta name="description" content="A two-wheeled robot that balances on articulated legs using a controller and inertial sensing board designed by our team. It won the Grainger Best Overall Project Award, UIUC ECE 445’s top project honor, with a $1,200 team prize.">
+<script src="../../assets/js/theme.js">
+</script>
+<link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
-  <nav>
-    <div class="container nav-container">
-      <a href="../../index.html" class="logo">
-        <span class="logo-text">Tony Yuan</span>
-        <div class="logo-dot"></div>
-      </a>
-
-      <div class="nav-actions">
-        <div class="nav-links">
-          <a href="../../index.html#projects" data-i18n="nav.projects">Projects</a>
-          <a href="../../index.html#timeline" data-i18n="nav.timeline">Timeline</a>
-          <a href="../../index.html#contact" data-i18n="nav.contact">Contact</a>
-        </div>
-
-        <div class="nav-controls">
-          <button class="control-btn lang-toggle" aria-label="Toggle Language">中文</button>
-          <button class="control-btn theme-toggle" aria-label="Toggle Theme">
-            <i class="fas fa-sun sun-icon"></i>
-            <i class="fas fa-moon moon-icon"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <section class="section-padding">
-    <div class="container">
-      <div class="card" style="padding: 40px;">
-
-        <!-- <div class="image-grid">
-          <img src="../../assets/images/TGL-T.jpg" alt="The Great Lakes team photo 1">
-          <img src="../../assets/images/TGL-G.jpg" alt="The Great Lakes team photo 2">
-          <img src="../../assets/images/TGL-L.jpg" alt="The Great Lakes team photo 3">
-        </div> -->
-
-        <h2 data-i18n="projects.wheelleg.title">RoboMaster 2026 Wheel-Leg Robot</h2>
-        >
-
-        <!-- <div class="image-grid">
-          <img src="../../assets/images/hero-gen2/transparent1.jpg" alt="Hero CAD view 1">
-          <img src="../../assets/images/hero-gen2/transparent2.jpg" alt="Hero CAD view 2">
-          <img src="../../assets/images/hero-gen2/transparent3.jpg" alt="Hero CAD view 3">
-          <img src="../../assets/images/hero-gen2/transparent4.png" alt="Hero CAD view 4">
-          <img src="../../assets/images/hero-gen2/transparent5.png" alt="Hero CAD view 5">
-          <img src="../../assets/images/hero-gen2/transparent6.jpg" alt="Hero CAD view 6">
-        </div> -->
-
-
-        <img
-          src="../../assets/images/wheelleg/wheeleg_ondesk.jpg"
-          alt="RoboMaster 2024 Hero Robot"
-          class="project-img"
-        >
-        
-        <div style="max-width: 900px; margin: 30px auto; line-height: 1.8; color: var(--text-muted);">
-          <p data-i18n="projects.wheelleg.desc">
-            This project focuses on the mechanical architecture and system integration of a RoboMaster Wheel-Leg-class robot.
-            I was responsible for key mechanical subsystems, packaging, manufacturability-oriented iteration, and competition-oriented
-            integration, with an emphasis on structural stiffness, maintainability, and fast turnaround during testing and matches.
-          </p>
-        </div>
-
-
-        <h3 style="margin-top:40px;">Wheel-Leg Demo</h3>
-        <video controls class="demo-video">
-          <source src="../../assets/videos/wheelleg.mp4" type="video/mp4">
-        </video>
-
-        <div class="image-grid">
-          <img src="../../assets/images/wheelleg/主控板.jpg" alt="wheelleg photo 1">
-          <img src="../../assets/images/wheelleg/主板合体.jpg" alt="wheelleg photo 2">       
-          <img src="../../assets/images/wheelleg/电源板.jpg" alt="wheelleg photo 3">                     
-        </div>
-
-                <img
-          src="../../assets/images/wheelleg/轮腿内部照片.jpg"
-          alt="轮腿内部照片"
-          class="project-img"
-        >
-
-         <img
-          src="../../assets/images/wheelleg/power_board.jpg"
-          alt="轮腿内部照片"
-          class="project-img"
-        >
-
-        
-        <img
-          src="../../assets/images/wheelleg/structure.jpg"
-          alt="轮腿内部照片"
-          class="project-img"
-        >
-
-        <img
-          src="../../assets/images/wheelleg/sw_force.jpg"
-          alt="轮腿内部照片"
-          class="project-img"
-        >
-
-        <img
-          src="../../assets/images/wheelleg/weight.jpg"
-          alt="轮腿内部照片"
-          class="project-img"
-        >
-
-
-
-        <img
-          src="../../assets/images/wheelleg/Award.jpg"
-          alt="轮腿内部照片"
-          class="project-img"
-        >
-
-        <img
-          src="../../assets/images/wheelleg/Award group.jpg"
-          alt="轮腿内部照片"
-          class="project-img"
-        >
-
-
-        <div class="publish-links-wrapper" style="margin-top: 40px;">
-          <div class="publish-links">
-            <!-- <a href="#" target="_blank" class="publish-link github">
-              <i class="fab fa-github"></i>
-              <span data-i18n="project1.links.github">Code</span>
-            </a> -->
-
-            <a href="../../assets/files/ECE_445_Final_Report.pdf" target="_blank" class="publish-link">
-              <i class="fas fa-file-pdf"></i>
-              <span data-i18n="project1.links.techDoc">Documentation</span>
-            </a>
-
-            <a href="../../assets/files/ECE445 Final Presentation.pptx" target="_blank" class="publish-link">
-              <i class="fas fa-file-pdf"></i>
-              <span>Slides Download</span>
-            </a>
-
-            <!-- <a href="#" target="_blank" class="publish-link bilibili">
-              <i class="fas fa-video"></i>
-              <span data-i18n="project1.links.demo">Demo</span>
-            </a> -->
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <footer data-i18n="footer.copyright">© 2026 Yuan Zehao | Personal Homepage</footer>
-
-  <script src="../../assets/js/i18n.js"></script>
-  <script src="../../assets/js/main.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../index.html">
+<b>TY</b> Tony Yuan</a>
+<nav aria-label="Navigation">
+<a href="../../index.html#projects">Selected work</a>
+<a href="../../index.html#timeline">Experience</a>
+<a href="../../index.html#gallery">Gallery</a>
+<a href="../../index.html#contact">Contact</a>
+<a class="lang" lang="zh-CN" href="../../zh/pages/projects/wheelleg.html">中文</a>
+<button type="button" class="theme-switch" aria-label="Dark mode" title="Switch theme">☾</button>
+</nav>
+</header>
+<main id="main">
+<article class="detail detail-wheelleg">
+<a class="back" href="../../index.html#projects">Selected work</a>
+<small>UIUC ECE <span> / </span> Balance & embedded control</small>
+<h1>Wheelleg Balance Robot</h1>
+<p class="abstract">A two-wheeled robot that balances on articulated legs using a controller and inertial sensing board designed by our team. It won the Grainger Best Overall Project Award, UIUC ECE 445’s top project honor, with a $1,200 team prize.</p>
+<figure>
+<img src="../../assets/images/wheelleg.jpg" alt="Wheelleg Balance Robot">
+</figure>
+<section class="split">
+<h2>Control and power</h2>
+<p>The platform carries over 3 kg and combines an STM32F1 controller, a BMI088 inertial sensor and a protected DC–DC supply. Its custom electronics pair a power distribution board with a separate controller board.</p>
+</section>
+<section>
+<h2>A leg light enough to balance</h2>
+<p>The ECE 445 capstone combined two driven wheels with articulated legs. The wheels keep the body balanced while the five-bar linkages change its height. The prototype carried about 3.5 kg, roughly its own weight.</p>
+<p>The first aluminum legs flexed under side loads. The revised leg spaced two carbon-fiber skins apart with a low-density printed core. This increased lateral stiffness while bringing the assembly from 402 g to 373 g. The team compared both versions under a modeled 100 N load and revised the bearing supports at the joints.</p>
+<figure>
+<a href="../../assets/images/wheelleg/leg-iterations.jpg">
+<img src="../../assets/images/wheelleg/leg-iterations.jpg" alt="Leg prototypes, bearing support and joint (report Fig. 24)." loading="lazy">
+</a>
+<figcaption>Leg prototypes, bearing support and joint (report Fig. 24).</figcaption>
+</figure>
+</section>
+  <section>
+<h2>Power distribution and sensing</h2>
+<p>A dedicated power board distributes motor power through six XT30 connectors. An FP6151 buck converter supplies 5 V, and an AMS1117 regulator supplies 3.3 V logic. Status LEDs distinguish normal operation from reverse polarity or overvoltage. On the control board, the team placed the BMI088 inertial sensor away from regulator heat and provided a separate USB supply for bench debugging.</p>
+<div class="pll-pair">
+<figure>
+<a href="../../assets/images/wheelleg/power-schematic.jpg">
+<img src="../../assets/images/wheelleg/power-schematic.jpg" alt="Power distribution and protection (Fig. 14)." loading="lazy">
+</a>
+<figcaption>Power distribution and protection (Fig. 14).</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/wheelleg/pcb-layout.jpg">
+<img src="../../assets/images/wheelleg/pcb-layout.jpg" alt="Control board layout (Fig. 15)." loading="lazy">
+</a>
+<figcaption>Control board layout (Fig. 15).</figcaption>
+</figure>
+</div>
+</section>
+  <section>
+<h2>Protecting the logic supply</h2>
+<p>The same battery feeds six motors and low-voltage logic. The power board includes reverse-polarity protection at the input and overvoltage protection for the controller supply. Red fault indicators distinguish these conditions from the green operating light. Voltage test points let the team check each rail before connecting the controller. The two boards can be tested independently, then stacked using their power connectors.</p>
+<figure>
+<a href="../../assets/images/wheelleg/board-stack.jpg">
+<img src="../../assets/images/wheelleg/board-stack.jpg" alt="Power schematic, PCB layout and the assembled board stack." loading="lazy">
+</a>
+<figcaption>Power schematic, PCB layout and the assembled board stack.</figcaption>
+</figure>
+</section>
+  <section>
+<h2>From raw motion to motor torque</h2>
+<p>We built the sensing chain directly on our PCB. The STM32F103C8T6 reads the onboard BMI088 accelerometer and gyroscope over interrupt-driven SPI. A Mahony filter combines short-term gyro motion with the gravity direction from the accelerometer to estimate tilt. The team tested the sensor link under impact and monitored the stationary board for drift over 30 minutes.</p>
+<p>The wheel controller uses linear quadratic regulation (LQR) to balance the body while tracking speed and yaw. For the legs, virtual model control (VMC) treats the body as a mass supported by springs and dampers, then maps the desired supporting force through the linkage to joint torques. In separate Simulink tests, wheel speed reached 0.5 m/s in about 1 s and body height reached 0.2 m in about 0.5 s. The motion video below shows the physical prototype.</p>
+</section>
+  <figure>
+<video poster="../../assets/images/video-covers/wheelleg.jpg" controls preload="none" aria-label="Motion test" src="../../assets/videos/wheelleg.mp4">
+</video>
+<figcaption>Motion test</figcaption>
+</figure>
+<section>
+<h2>Checks on the assembled robot</h2>
+<p>With the supply set to 20 V and then 27 V, the team recorded regulated outputs of 5.06 V and 3.30 V. A motor load drew over 1 A from the 5 V rail. With all six motors receiving commands, a CAN analyzer measured roughly 40% average bus utilization.</p>
+<figure>
+<a href="../../assets/images/wheelleg/weighed-parts.jpg">
+<img src="../../assets/images/wheelleg/weighed-parts.jpg" alt="Prototype components on the scale during mechanical iteration." loading="lazy">
+</a>
+<figcaption>Prototype components on the scale during mechanical iteration.</figcaption>
+</figure>
+</section>
+<section>
+<h2>ECE 445 Hall of Fame</h2>
+<p>On December 7, 2023, Illinois ECE presented Gabriel Gao, Jerry Wang and Zehao Yuan with the Grainger Best Overall Project Award for the Wheel-Legged Balancing Robot.</p>
+<div class="pll-pair">
+<figure>
+<a href="../../assets/images/wheelleg/senior-design-talk.jpg">
+<img src="../../assets/images/wheelleg/senior-design-talk.jpg" alt="Presenting the senior design project." loading="lazy">
+</a>
+<figcaption>Presenting the senior design project.</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/wheelleg/grainger-certificate.jpg">
+<img src="../../assets/images/wheelleg/grainger-certificate.jpg" alt="ECE 445 Hall of Fame award certificate." loading="lazy">
+</a>
+<figcaption>ECE 445 Hall of Fame award certificate.</figcaption>
+</figure>
+</div>
+<a download href="../../assets/reports/ece445-wheel-leg.pdf">Download the ECE 445 final report (PDF)</a>
+<p>
+<a href="../../assets/reports/ece445-presentation.pptx" download>Final presentation (PPTX)</a>
+</p>
+</section>
+<section>
+<h2>Hardware and testing</h2>
+<div class="match-gallery">
+<figure>
+<a href="../../assets/images/wheelleg/wheeleg_ondesk.jpg">
+<img src="../../assets/images/wheelleg/wheeleg_ondesk.jpg" alt="Bench prototype" loading="lazy">
+</a>
+<figcaption>Bench prototype</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/wheelleg/主板合体.jpg">
+<img src="../../assets/images/wheelleg/主板合体.jpg" alt="Assembled boards" loading="lazy">
+</a>
+<figcaption>Assembled boards</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/wheelleg/structure.jpg">
+<img src="../../assets/images/wheelleg/structure.jpg" alt="Mechanical structure" loading="lazy">
+</a>
+<figcaption>Mechanical structure</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/wheelleg/power_board.jpg">
+<img src="../../assets/images/wheelleg/power_board.jpg" alt="Power board design" loading="lazy">
+</a>
+<figcaption>Power board design</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/wheelleg/主控板.jpg">
+<img src="../../assets/images/wheelleg/主控板.jpg" alt="Control board" loading="lazy">
+</a>
+<figcaption>Control board</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/wheelleg/电源板.jpg">
+<img src="../../assets/images/wheelleg/电源板.jpg" alt="Power board" loading="lazy">
+</a>
+<figcaption>Power board</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/wheelleg/轮腿内部照片.jpg">
+<img src="../../assets/images/wheelleg/轮腿内部照片.jpg" alt="Wheel-leg assembly" loading="lazy">
+</a>
+<figcaption>Wheel-leg assembly</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/wheelleg/sw_force.jpg">
+<img src="../../assets/images/wheelleg/sw_force.jpg" alt="Structural analysis" loading="lazy">
+</a>
+<figcaption>Structural analysis</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/wheelleg/weight.jpg">
+<img src="../../assets/images/wheelleg/weight.jpg" alt="Load test" loading="lazy">
+</a>
+<figcaption>Load test</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/wheelleg/Award group.jpg">
+<img src="../../assets/images/wheelleg/Award group.jpg" alt="Project team" loading="lazy">
+</a>
+<figcaption>Project team</figcaption>
+</figure>
+</div>
+</section>
+</article>
+</main>
+<footer>
+<span>© 2026 Tony Yuan</span>
+<a href="#main">Back to top</a>
+</footer>
 </body>
 </html>

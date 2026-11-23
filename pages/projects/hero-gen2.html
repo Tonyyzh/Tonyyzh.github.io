@@ -1,152 +1,146 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catapult Hero Robot - Yuan Zehao</title>
-
-  <script>
-    const savedTheme = localStorage.getItem('theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  </script>
-
-  <link rel="stylesheet" href="../../assets/css/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboMaster 2024 Hero Robot | Tony Yuan</title>
+<meta name="description" content="In RoboMaster 2024, the Hero scored against the opposing outpost and base. I led the mechanical design, assembly, testing and refinement of The Great Lake’s entry.">
+<script src="../../assets/js/theme.js">
+</script>
+<link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
-  <nav>
-    <div class="container nav-container">
-      <a href="../../index.html" class="logo">
-        <span class="logo-text">Tony Yuan</span>
-        <div class="logo-dot"></div>
-      </a>
-
-      <div class="nav-actions">
-        <div class="nav-links">
-          <a href="../../index.html#projects" data-i18n="nav.projects">Projects</a>
-          <a href="../../index.html#timeline" data-i18n="nav.timeline">Timeline</a>
-          <a href="../../index.html#contact" data-i18n="nav.contact">Contact</a>
-        </div>
-
-        <div class="nav-controls">
-          <button class="control-btn lang-toggle" aria-label="Toggle Language">中文</button>
-          <button class="control-btn theme-toggle" aria-label="Toggle Theme">
-            <i class="fas fa-sun sun-icon"></i>
-            <i class="fas fa-moon moon-icon"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <section class="section-padding">
-    <div class="container">
-      <div class="card" style="padding: 40px;">
-
-        <div class="image-grid">
-          <img src="../../assets/images/TGL-T.jpg" alt="The Great Lakes team photo 1">
-          <img src="../../assets/images/TGL-G.jpg" alt="The Great Lakes team photo 2">
-          <img src="../../assets/images/TGL-L.jpg" alt="The Great Lakes team photo 3">
-        </div>
-
-        <h2 data-i18n="hero-gen2.title">RoboMaster 2024 Hero Robot</h2>
-
-        <img
-          src="../../assets/images/hero-gen2/hero.jpg"
-          alt="RoboMaster 2024 Hero Robot"
-          class="project-img"
-        >
-
-        <div class="image-grid">
-          <img src="../../assets/images/hero-gen2/transparent1.jpg" alt="Hero CAD view 1">
-          <img src="../../assets/images/hero-gen2/transparent2.jpg" alt="Hero CAD view 2">
-          <img src="../../assets/images/hero-gen2/transparent3.jpg" alt="Hero CAD view 3">
-          <img src="../../assets/images/hero-gen2/transparent4.png" alt="Hero CAD view 4">
-          <img src="../../assets/images/hero-gen2/transparent5.png" alt="Hero CAD view 5">
-          <img src="../../assets/images/hero-gen2/transparent6.jpg" alt="Hero CAD view 6">
-        </div>
-
-        <div style="max-width: 900px; margin: 30px auto; line-height: 1.8; color: var(--text-muted);">
-          <p data-i18n="hero-gen2.desc">
-            This project focuses on the mechanical architecture and system integration of a RoboMaster Hero-class catapult robot.
-            I was responsible for key mechanical subsystems, packaging, manufacturability-oriented iteration, and competition-oriented
-            integration, with an emphasis on structural stiffness, maintainability, and fast turnaround during testing and matches.
-          </p>
-        </div>
-
-        <h3 style="margin-top:40px;">Swerve Drive Demo</h3>
-        <video controls class="demo-video">
-          <source src="../../assets/videos/hero2 swerve.mp4" type="video/mp4">
-        </video>
-
-        <div class="image-grid">
-          <img src="../../assets/images/hero-gen2/swerve wheel.jpg" alt="Hero base photo 1">
-          <img src="../../assets/images/hero-gen2/base frame.jpg" alt="Hero base photo 2">
-          <img src="../../assets/images/hero-gen2/base.jpg" alt="Hero base photo 3">
-        </div>
-
-          <div class="video-row">
-
-        <div class="video-block">
-        <h3>Goal Ball Launch Demo (Normal Speed)</h3>
-          <video controls>
-            <source src="../../assets/videos/herogen2-launch-1.mp4" type="video/mp4">
-          </video>
-        </div>
-
-        <div class="video-block">
-          <h3>Goal Ball Launch Demo (5x Slow Motion)</h3>
-          <video controls>
-            <source src="../../assets/videos/英雄发射侧面.mp4" type="video/mp4">
-          </video>
-          </div>
-
-        </div>
-
-        <h3 style="margin-top:40px;">Goalf Ball Launch Demo (5x Slow Motion)</h3>
-        <video controls class="demo-video">
-          <source src="../../assets/videos/英雄尾部结构展示.mp4" type="video/mp4">
-        </video>
-
-
-
-        <h3 style="margin-top:40px;">Goalf Ball Launch Demo 25M (5x Slow Motion)</h3>
-        <video controls class="demo-video">
-          <source src="../../assets/videos/hero2launch test slo mo.mp4" type="video/mp4">
-        </video>
-
-        <h3 style="margin-top:40px;">Goalf Ball Launch Demo Target site (Normal Speed)</h3>
-        <video controls class="demo-video">
-          <source src="../../assets/videos/英雄三连发测试-落点处.mp4" type="video/mp4">
-        </video>
-
-        <div class="publish-links-wrapper" style="margin-top: 40px;">
-          <div class="publish-links">
-            <!-- <a href="#" target="_blank" class="publish-link github">
-              <i class="fab fa-github"></i>
-              <span data-i18n="project1.links.github">Code</span>
-            </a> -->
-
-            <a href="../../assets/files/五大湖&UIUC 英雄技术报告(1).pdf" target="_blank" class="publish-link">
-              <i class="fas fa-file-pdf"></i>
-              <span data-i18n="project1.links.techDoc">Documentation</span>
-            </a>
-
-            <!-- <a href="#" target="_blank" class="publish-link bilibili">
-              <i class="fas fa-video"></i>
-              <span data-i18n="project1.links.demo">Demo</span>
-            </a> -->
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <footer data-i18n="footer.copyright">© 2026 Yuan Zehao | Personal Homepage</footer>
-
-  <script src="../../assets/js/i18n.js"></script>
-  <script src="../../assets/js/main.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../index.html">
+<b>TY</b> Tony Yuan</a>
+<nav aria-label="Navigation">
+<a href="../../index.html#projects">Selected work</a>
+<a href="../../index.html#timeline">Experience</a>
+<a href="../../index.html#gallery">Gallery</a>
+<a href="../../index.html#contact">Contact</a>
+<a class="lang" lang="zh-CN" href="../../zh/pages/projects/project1.html">中文</a>
+<button type="button" class="theme-switch" aria-label="Dark mode" title="Switch theme">☾</button>
+</nav>
+</header>
+<main id="main">
+<article class="detail detail-hero">
+<a class="back" href="../../index.html#projects">Selected work</a>
+<small>2024 <span> / </span> Mechanical integration</small>
+<h1>RoboMaster 2024 Hero Robot</h1>
+<p class="abstract">In RoboMaster 2024, the Hero scored against the opposing outpost and base. I led the mechanical design, assembly, testing and refinement of The Great Lake’s entry.</p>
+<figure>
+<img src="../../assets/images/hero-preview.jpg" alt="RoboMaster 2024 Hero Robot">
+</figure>
+<section class="split">
+<h2>My contribution</h2>
+<p>I developed key mechanical subsystems and their packaging for the Hero-class catapult robot. During testing I revised parts for manufacturability and structural stiffness, and worked on wiring and assembly order so the team could service the robot between matches.</p>
+</section>
+<section>
+<h2>Designing around the field</h2>
+<p>The 2024 field gave the Hero less space in the supply zone than the previous season. The robot had to fit its starting envelope, move across ramps and carry its equipment on a tall chassis. The team packaged the machine on a 740 × 590 mm base. It started at 550 mm high and extended to 1,180 mm.</p>
+<figure>
+<a href="../../assets/images/hero-gen2/assembled-report.jpg">
+<img src="../../assets/images/hero-gen2/assembled-report.jpg" alt="Assembled robot in the team’s technical report, p. 9." loading="lazy">
+</a>
+<figcaption>Assembled robot in the team’s technical report, p. 9.</figcaption>
+</figure>
+<details>
+<summary>Six original CAD views</summary>
+<div class="archive-grid hero-views">
+<figure>
+<a href="../../assets/images/hero-gen2/transparent1.jpg">
+<img src="../../assets/images/hero-gen2/transparent1.jpg" alt="Side elevation" loading="lazy">
+</a>
+<figcaption>Side elevation</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/hero-gen2/transparent2.jpg">
+<img src="../../assets/images/hero-gen2/transparent2.jpg" alt="Plan view" loading="lazy">
+</a>
+<figcaption>Plan view</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/hero-gen2/transparent3.jpg">
+<img src="../../assets/images/hero-gen2/transparent3.jpg" alt="Front three-quarter view" loading="lazy">
+</a>
+<figcaption>Front three-quarter view</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/hero-gen2/transparent4.png">
+<img src="../../assets/images/hero-gen2/transparent4.png" alt="Opposite side" loading="lazy">
+</a>
+<figcaption>Opposite side</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/hero-gen2/transparent5.png">
+<img src="../../assets/images/hero-gen2/transparent5.png" alt="End elevation" loading="lazy">
+</a>
+<figcaption>End elevation</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/hero-gen2/transparent6.jpg">
+<img src="../../assets/images/hero-gen2/transparent6.jpg" alt="Chassis underside" loading="lazy">
+</a>
+<figcaption>Chassis underside</figcaption>
+</figure>
+</div>
+</details>
+</section>
+  <section>
+<h2>Keeping a tall robot stable</h2>
+<p>Four independently steered wheels let the robot translate and turn at the same time. Its high center of mass made abrupt direction changes a concern. The controls team limited chassis motion commands, and the mechanical team checked clearance at the front, rear and midpoint of the base. The report records a climb above 25° in testing.</p>
+<p>The July 1 V2.3 milestone brought the complete assembly together with the final chassis for integration testing. The photos and driving video below show the frame, a steering module and the assembled base at different stages.</p>
+</section>
+<section>
+<h2>Hardware and testing</h2>
+<div class="match-gallery">
+<figure>
+<a href="../../assets/images/hero-gen2/hero.jpg">
+<img src="../../assets/images/hero-gen2/hero.jpg" alt="2024 Hero robot" loading="lazy">
+</a>
+<figcaption>2024 Hero robot</figcaption>
+</figure>
+<figure>
+<video poster="../../assets/images/video-covers/hero-field-demo.jpg" controls preload="none" aria-label="Competition ball test" src="../../assets/videos/hero-field-demo.mp4">
+</video>
+<figcaption>Competition ball test</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/hero-gen2/base frame.jpg">
+<img src="../../assets/images/hero-gen2/base frame.jpg" alt="Chassis frame" loading="lazy">
+</a>
+<figcaption>Chassis frame</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/hero-gen2/swerve wheel.jpg">
+<img src="../../assets/images/hero-gen2/swerve wheel.jpg" alt="Independent steering module" loading="lazy">
+</a>
+<figcaption>Independent steering module</figcaption>
+</figure>
+<figure>
+<video poster="../../assets/images/video-covers/hero2 swerve.jpg" controls preload="none" aria-label="Motion test" src="../../assets/videos/hero2 swerve.mp4">
+</video>
+<figcaption>Motion test</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/hero-gen2/base.jpg">
+<img src="../../assets/images/hero-gen2/base.jpg" alt="Assembled base" loading="lazy">
+</a>
+<figcaption>Assembled base</figcaption>
+</figure>
+</div>
+<figure>
+<video poster="../../assets/images/video-covers/field-test.jpg" controls preload="none" aria-label="Scoring-end camera" src="../../assets/videos/field-test.mp4">
+</video>
+<figcaption>Scoring-end camera</figcaption>
+</figure>
+</section>
+</article>
+</main>
+<footer>
+<span>© 2026 Tony Yuan</span>
+<a href="#main">Back to top</a>
+</footer>
 </body>
 </html>

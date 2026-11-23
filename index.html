@@ -1,96 +1,349 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tonyyuan's Homepage</title>
-  
-  <script>
-    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  </script>
-
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tony Yuan | Robotics Hardware</title>
+<meta name="description" content="Rethink the mechanism. Refine every detail.">
+<script src="assets/js/theme.js">
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script defer src="assets/js/reveal.js">
+</script>
+<script defer src="assets/js/carousel.js">
+</script>
 </head>
 <body>
-  <nav>
-    <div class="container nav-container">
-      <a href="#" class="logo">
-        <span class="logo-text">Tonyyuan</span>
-        <div class="logo-dot"></div>
-      </a>
-      
-      <div class="nav-actions">
-        <div class="nav-links">
-          <a href="#projects" data-i18n="nav.projects">Projects</a>
-          <a href="#opensource" data-i18n="nav.opensource">Open Source</a>
-          <a href="#timeline" data-i18n="nav.timeline">Timeline</a>
-          <a href="#skills" data-i18n="nav.skills">Stack</a>
-          <a href="#contact" data-i18n="nav.contact">Contact</a>
-        </div>
-        
-        <div class="nav-controls">
-          <button class="control-btn lang-toggle" aria-label="Toggle Language">中文</button>
-          <button class="control-btn theme-toggle" aria-label="Toggle Theme">
-            <i class="fas fa-sun sun-icon"></i>
-            <i class="fas fa-moon moon-icon"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <section class="intro">
-    <div class="bg-decoration"></div>
-    <div class="container flex-center column">
-      <div class="avatar-container">
-        <img src="assets/images/Avatar.jpg" alt="Avatar" class="avatar" data-i18n="intro.avatarAlt">
-        <div class="avatar-glow"></div>
-      </div>
-      <h1 class="gradient-text" data-i18n="intro.title">Hello, I'm Tonyyuan</h1>
-      <p class="subtitle" data-i18n="intro.desc">...</p>
-    </div>
-  </section>
-
-  <section id="projects" class="section-padding">
-    <div class="container">
-      <h2 data-i18n="projects.title">My Projects</h2>
-      <div class="projects-grid"></div>
-    </div>
-  </section>
-
-  <section id="opensource" class="section-padding">
-    <div class="container">
-      <h2 data-i18n="opensource.title">Open Source Contributions</h2>
-      <div class="opensource-grid"></div>
-    </div>
-  </section>
-
-  <section id="timeline" class="section-padding">
-    <div class="container">
-      <h2 data-i18n="timeline.title">Timeline</h2>
-      <div class="timeline-container"></div>
-    </div>
-  </section>
-
-  <section id="skills" class="section-padding">
-    <div class="container">
-      <h2 data-i18n="skills.title">Tech Stack</h2>
-      <div class="skills-wrapper"></div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact section-padding">
-    <div class="container">
-      <h2 data-i18n="contact.title">Let's Connect</h2> 
-      <div class="contact-links"></div>
-    </div>
-  </section>
-
-  <footer data-i18n="footer.copyright">© 2026 Tonyyuan. All rights reserved.</footer>
-
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/main.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="index.html">
+<b>TY</b> Tony Yuan</a>
+<nav aria-label="Navigation">
+<a href="index.html#projects">Selected work</a>
+<a href="index.html#timeline">Experience</a>
+<a href="index.html#gallery">Gallery</a>
+<a href="index.html#contact">Contact</a>
+<a class="lang" lang="zh-CN" href="zh/index.html">中文</a>
+<button type="button" class="theme-switch" aria-label="Dark mode" title="Switch theme">☾</button>
+</nav>
+</header>
+<main id="main">
+<section class="cover">
+<img class="cover-photo" src="assets/images/hero-preview.jpg" alt="" fetchpriority="high">
+<div class="cover-text">
+<small>Meta MSL ESI / Robotics hardware</small>
+<h1>Tony Yuan</h1>
+<h2>Rethink the mechanism. Refine every detail.</h2>
+<a href="#projects">Explore RoboMaster work</a>
+</div>
+</section>
+<section id="projects">
+<h2>RoboMaster</h2>
+<article class="feature feature-drone">
+<figure class="carousel" aria-label="High Lift-Density Aerial Robot">
+<div class="slide">
+<a href="pages/projects/drone.html">
+<img src="assets/images/great-lakes-2026.png" alt="High Lift-Density Aerial Robot · 1" loading="lazy">
+</a>
+</div>
+<div class="slide" hidden>
+<a href="pages/projects/drone.html">
+<img src="assets/images/drone2025/1.png" alt="High Lift-Density Aerial Robot · 2" loading="lazy">
+</a>
+</div>
+<div class="slide" hidden>
+<a href="pages/projects/drone.html">
+<img src="assets/images/drone2025/2.png" alt="High Lift-Density Aerial Robot · 3" loading="lazy">
+</a>
+</div>
+<div class="slide" hidden>
+<a href="pages/projects/drone.html">
+<img src="assets/images/drone2025/3.png" alt="High Lift-Density Aerial Robot · 4" loading="lazy">
+</a>
+</div>
+<div class="slide" hidden>
+<a href="pages/projects/drone.html">
+<img src="assets/images/drone2025/4.png" alt="High Lift-Density Aerial Robot · 5" loading="lazy">
+</a>
+</div>
+<button type="button" data-step="-1" aria-label="Previous image">‹</button>
+<button type="button" data-step="1" aria-label="Next image">›</button>
+<output aria-live="polite">1 / 5</output>
+</figure>
+<div class="feature-copy">
+<small>RoboMaster / 2026</small>
+<h3>High Lift-Density Aerial Robot</h3>
+<p>Our 2026 quadrotor uses higher lift density to keep the airframe small and light, retain power in reserve and meet inspection dimensions without folding.</p>
+<a href="pages/projects/drone.html">Explore the project</a>
+</div>
+</article>
+<article class="feature feature-hero">
+<figure class="carousel" aria-label="The Hero Robot">
+<div class="slide">
+<a href="pages/projects/project1.html">
+<img src="assets/images/hero-preview.jpg" alt="The Hero Robot · 1" loading="lazy">
+</a>
+</div>
+<div class="slide" hidden>
+<a href="pages/projects/project1.html">
+<img src="assets/images/hero-gen2/hero.jpg" alt="The Hero Robot · 2" loading="lazy">
+</a>
+</div>
+<div class="slide" hidden>
+<a href="pages/projects/project1.html">
+<img src="assets/images/hero-gen2/transparent3.jpg" alt="The Hero Robot · 3" loading="lazy">
+</a>
+</div>
+<div class="slide" hidden>
+<a href="pages/projects/project1.html">
+<img src="assets/images/hero-gen2/base.jpg" alt="The Hero Robot · 4" loading="lazy">
+</a>
+</div>
+<button type="button" data-step="-1" aria-label="Previous image">‹</button>
+<button type="button" data-step="1" aria-label="Next image">›</button>
+<output aria-live="polite">1 / 4</output>
+</figure>
+<div class="feature-copy">
+<small>RoboMaster / 2024</small>
+<h3>The Hero Robot</h3>
+<p>The Great Lake’s 2024 Hero paired a swerve chassis with a competition ball-launch mechanism. My work covered mechanical subsystems, packaging and assembly access.</p>
+<a href="pages/projects/project1.html">Explore the project</a>
+</div>
+</article>
+</section>
+<section id="more">
+<h2>More engineering work</h2>
+<div class="grid">
+<article class="work-card">
+<a class="card" href="pages/projects/wheelleg.html">
+<span class="thumb-frame">
+<img class="thumb" loading="lazy" src="assets/images/wheelleg.jpg" alt="">
+</span>
+<small>Balance & embedded control <span> / </span> UIUC ECE</small>
+<h3>Wheelleg Balance Robot</h3>
+<p>A two-wheeled robot that balances on articulated legs using a controller and inertial sensing board designed by our team. It won the Grainger Best Overall Project Award, UIUC ECE 445’s top project honor, with a $1,200 team prize.</p>
+</a>
+</article>
+<article class="work-card">
+<figure class="carousel" aria-label="RoboMaster 2022 Swerve Infantry Robot">
+<div class="slide">
+<a href="pages/projects/swerve.html">
+<img src="assets/images/standard2022wide.jpg" alt="RoboMaster 2022 Swerve Infantry Robot · 1" loading="lazy">
+</a>
+</div>
+<div class="slide" hidden>
+<a href="pages/projects/swerve.html">
+<img src="assets/images/infantry/infantry outdoor.JPG" alt="RoboMaster 2022 Swerve Infantry Robot · 2" loading="lazy">
+</a>
+</div>
+<div class="slide" hidden>
+<a href="pages/projects/swerve.html">
+<img src="assets/images/infantry/infantry_swerve.jpg" alt="RoboMaster 2022 Swerve Infantry Robot · 3" loading="lazy">
+</a>
+</div>
+<button type="button" data-step="-1" aria-label="Previous image">‹</button>
+<button type="button" data-step="1" aria-label="Next image">›</button>
+<output aria-live="polite">1 / 3</output>
+</figure>
+<a class="card" href="pages/projects/swerve.html">
+<small>Swerve drivetrain <span> / </span> 2022</small>
+<h3>RoboMaster 2022 Swerve Infantry Robot</h3>
+<p>A carbon-fiber swerve chassis with in-wheel drive and independent steering.</p>
+</a>
+</article>
+<article class="work-card">
+<a class="card" href="pages/projects/project3.html">
+<span class="thumb-frame">
+<img class="thumb" loading="lazy" src="assets/images/pll/wire-bonds.jpg" alt="">
+</span>
+<small>Analog electronics <span> / </span> UCLA</small>
+<h3>10 GHz CMOS Phase-Locked Loop</h3>
+<p>A three-term UCLA project with Professor Behzad Razavi. Our team designed a clock chip, sent it for fabrication and measured it locking at 9.99 GHz.</p>
+</a>
+</article>
+<article class="work-card">
+<a class="card" href="pages/projects/power.html">
+<span class="thumb-frame">
+<img class="thumb" loading="lazy" src="assets/images/power/power-stage.png" alt="">
+</span>
+<small>Power electronics <span> / </span> UCLA</small>
+<h3>Eight-phase GaN buck converter</h3>
+<p>A 12 V to 1 V, 100 A supply with 93.8% reported full-load efficiency in PLECS. The simulated feedback loop recovered from a 10 A load step in 14.5 µs.</p>
+</a>
+</article>
+</div>
+</section>
+<section id="gallery">
+<h2>Gallery</h2>
+<a class="archive-banner" href="pages/projects/gallery.html">
+<img loading="lazy" src="assets/images/lake-fleet.jpg" alt="">
+<span>The Great Lake · 2024 season photos →</span>
+</a>
+</section>
+<section id="timeline" class="split">
+<h2>Experience</h2>
+<ul>
+<li>
+<span class="org-mark" aria-hidden="true">
+<img src="assets/logos/meta.svg" alt="" loading="lazy">
+</span>
+<time>May 2026–present</time>
+<div>
+<h3>Meta MSL ESI</h3>
+<p>Robotics hardware.</p>
+</div>
+</li>
+<li>
+<span class="org-mark" aria-hidden="true">
+<img src="assets/logos/lake.jpg" alt="" loading="lazy">
+</span>
+<time>2025–2026</time>
+<div>
+<h3>
+<a href="pages/experience/great-lakes-aerial.html">The Great Lake · Team advisor</a>
+</h3>
+<p>I designed the drone.</p>
+</div>
+</li>
+<li>
+<span class="org-mark" aria-hidden="true">ARI</span>
+<time>Dec 2025–May 2026</time>
+<div>
+<h3>ARI</h3>
+<p>Joined ARI in December 2025 and moved to Meta following the acquisition in May 2026.</p>
+</div>
+</li>
+<li>
+<span class="org-mark" aria-hidden="true">MR</span>
+<time>2025–2026</time>
+<div>
+<h3>
+<a href="pages/projects/project2.html">Matrix Robotics · Robotics hardware intern</a>
+</h3>
+<p>Hardware development for humanoid/mobile manipulation platforms.</p>
+</div>
+</li>
+<li>
+<span class="org-mark" aria-hidden="true">
+<img src="assets/logos/ucla-seal.png" alt="" loading="lazy">
+</span>
+<time>2025</time>
+<div>
+<h3>
+<a href="pages/experience/ucla.html">UCLA · MS in Electrical and Computer Engineering</a>
+</h3>
+<p>Began graduate study in electrical and computer engineering, focusing on analog ICs and power conversion.</p>
+</div>
+</li>
+<li>
+<span class="org-mark" aria-hidden="true">
+<img src="assets/logos/lake.jpg" alt="" loading="lazy">
+<img src="assets/logos/irm-gear.jpg" alt="" loading="lazy">
+</span>
+<time>2024</time>
+<div>
+<h3>
+<a href="pages/experience/great-lakes.html">The Great Lake · Alliance captain</a>
+</h3>
+<p>Captained The Great Lake during the 2024 Hero Robot season.</p>
+</div>
+</li>
+<li>
+<span class="org-mark" aria-hidden="true">
+<img src="assets/logos/irm-gear.jpg" alt="" loading="lazy">
+</span>
+<time>2023</time>
+<div>
+<h3>
+<a href="pages/experience/irm-international.html">UIUC iRM · Team captain</a>
+</h3>
+<p>Led Illini RM at the RoboMaster international competition after a season as mechanical lead.</p>
+</div>
+</li>
+<li>
+<span class="org-mark" aria-hidden="true">
+<img src="assets/logos/irm-wordmark.jpg" alt="" loading="lazy">
+</span>
+<time>2022</time>
+<div>
+<h3>
+<a href="pages/experience/irm-north-america.html">UIUC iRM · Mechanical lead</a>
+</h3>
+<p>Led the mechanical team for the North American University League season. The team fielded a dual-barrel infantry robot with a swerve drivetrain.</p>
+</div>
+</li>
+<li>
+<span class="org-mark" aria-hidden="true">
+<img src="assets/logos/zjui.png" alt="" loading="lazy">
+</span>
+<time>2021</time>
+<div>
+<h3>
+<a href="pages/experience/zjui.html">ZJUI · Aerial robot lead</a>
+</h3>
+<p>Led aerial robot development for the ZJUI RoboMaster team.</p>
+</div>
+</li>
+<li>
+<span class="org-mark" aria-hidden="true">
+<img src="assets/logos/queens.png" alt="" loading="lazy">
+</span>
+<time>2019</time>
+<div>
+<h3>
+<a href="pages/experience/queens.html">Queen’s University · Sentry and aerial robots</a>
+</h3>
+<p>Entered the RoboMaster international competition with Queen’s University, taking responsibility for the Sentry and aerial robots.</p>
+</div>
+</li>
+<li>
+<span class="org-mark" aria-hidden="true">
+<img src="assets/logos/first-symbol.svg" alt="" loading="lazy">
+</span>
+<time>2017–2019</time>
+<div>
+<h3>FRC Robotics (Iron Maple 5516)</h3>
+<p>Team leadership and hands-on build experience across mechanical design and competition preparation.</p>
+</div>
+</li>
+</ul>
+</section>
+<section id="skills">
+<h2>Tech Stack</h2>
+<div class="skill-list">
+<span class="skill-badge">Mechanical Design</span>
+<span class="skill-badge">Electrical Design</span>
+<span class="skill-badge">System Integration</span>
+<span class="skill-badge">CMOS PLL</span>
+<span class="skill-badge">ADC / DAC</span>
+<span class="skill-badge">DC–DC</span>
+</div>
+</section>
+<section id="contact">
+<h2>Let’s Connect</h2>
+<div class="connect-grid">
+<a href="https://www.linkedin.com/in/zehao-yuan-02960b29b/">
+<strong>LinkedIn</strong>
+<small>linkedin.com/in/zehao-yuan</small>
+</a>
+<a href="https://github.com/Tonyyzh">
+<strong>GitHub</strong>
+<small>github.com/Tonyyzh</small>
+</a>
+<a href="mailto:zehaoyuan2002@gmail.com">
+<strong>Email</strong>
+<small>zehaoyuan2002@gmail.com</small>
+</a>
+<a href="assets/reports/Yuan_Zehao_Resume_2025.pdf" download>
+<strong>Resume</strong>
+<small>Download resume · PDF</small>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<span>© 2026 Tony Yuan</span>
+<a href="#main">Back to top</a>
+</footer>
 </body>
 </html>

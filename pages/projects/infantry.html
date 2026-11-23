@@ -1,129 +1,110 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catapult Hero Robot - Yuan Zehao</title>
-
-  <script>
-    const savedTheme = localStorage.getItem('theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  </script>
-
-  <link rel="stylesheet" href="../../assets/css/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboMaster 2022 Swerve Infantry Robot | Tony Yuan</title>
+<meta name="description" content="A carbon-fiber swerve chassis with in-wheel drive and independent steering.">
+<script src="../../assets/js/theme.js">
+</script>
+<link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
-  <nav>
-    <div class="container nav-container">
-      <a href="../../index.html" class="logo">
-        <span class="logo-text">Tony Yuan</span>
-        <div class="logo-dot"></div>
-      </a>
-
-      <div class="nav-actions">
-        <div class="nav-links">
-          <a href="../../index.html#projects" data-i18n="nav.projects">Projects</a>
-          <a href="../../index.html#timeline" data-i18n="nav.timeline">Timeline</a>
-          <a href="../../index.html#contact" data-i18n="nav.contact">Contact</a>
-        </div>
-
-        <div class="nav-controls">
-          <button class="control-btn lang-toggle" aria-label="Toggle Language">中文</button>
-          <button class="control-btn theme-toggle" aria-label="Toggle Theme">
-            <i class="fas fa-sun sun-icon"></i>
-            <i class="fas fa-moon moon-icon"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <section class="section-padding">
-    <div class="container">
-      <div class="card" style="padding: 40px;">
-
-        <!-- <div class="image-grid">
-          <img src="../../assets/images/TGL-T.jpg" alt="The Great Lakes team photo 1">
-          <img src="../../assets/images/TGL-G.jpg" alt="The Great Lakes team photo 2">
-          <img src="../../assets/images/TGL-L.jpg" alt="The Great Lakes team photo 3">
-        </div> -->
-
-        <h2 data-i18n="projects.infantry.title">RoboMaster 2026 Infantry Robot</h2>
-
-        <img
-          src="../../assets/images/infantry/infantry outdoor.JPG"
-          alt="RoboMaster 2026 Infantry Robot"
-          class="project-img"
-        >
-
-        <div class="image-grid">
-          <img src="../../assets/images/infantry/gimbal_close_view.jpg" alt="infantry photo 1">     
-          <img src="../../assets/images/infantry/main.jpg" alt="infantry photo 2">                    
-          <img src="../../assets/images/infantry/2022云台.jpg" alt="infantry photo 3">      
-          <img src="../../assets/images/infantry/infantry_swerve.jpg" alt="Infantry photo 1">
-          <img src="../../assets/images/infantry/infantry_swerve_weight.jpg" alt="Infantry photo 2">
-          <img src="../../assets/images/infantry/2022舵轮底部.jpg" alt="Infantry photo 3">
-          
-        </div>
-
-
-        </div>
-
-        <div style="max-width: 900px; margin: 30px auto; line-height: 1.8; color: var(--text-muted);">
-          <p data-i18n="projects.infantry.desc">
-            This project focuses on the mechanical architecture and system integration of a RoboMaster Infantry-class robot.
-            I was responsible for key mechanical subsystems, packaging, manufacturability-oriented iteration, and competition-oriented
-            integration, with an emphasis on structural stiffness, maintainability, and fast turnaround during testing and matches.
-          </p>
-        </div>
-
-
-        <h3 style="margin-top:40px;">Swerve Drive Demo</h3>
-        <video controls class="demo-video">
-          <source src="../../assets/videos/2022舵轮.mp4" type="video/mp4">
-        </video>
-
-
-                <img
-          src="../../assets/images/infantry/infantry_sw.jpg"
-          alt="infantry_sw"
-          class="project-img"
-        >
-
-                <img
-          src="../../assets/images/infantry/Swerve Standard.png"
-          alt="infantry_chart"
-          class="project-img"
-        >
-
-        <div class="publish-links-wrapper" style="margin-top: 40px;">
-          <div class="publish-links">
-            <a href="#" target="_blank" class="publish-link github">
-              <i class="fab fa-github"></i>
-              <span data-i18n="project1.links.github">Code</span>
-            </a>
-
-            <a href="#" target="_blank" class="publish-link">
-              <i class="fas fa-file-lines"></i>
-              <span data-i18n="project1.links.techDoc">Documentation</span>
-            </a>
-
-            <a href="#" target="_blank" class="publish-link bilibili">
-              <i class="fas fa-video"></i>
-              <span data-i18n="project1.links.demo">Demo</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <footer data-i18n="footer.copyright">© 2026 Yuan Zehao | Personal Homepage</footer>
-
-  <script src="../../assets/js/i18n.js"></script>
-  <script src="../../assets/js/main.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../index.html">
+<b>TY</b> Tony Yuan</a>
+<nav aria-label="Navigation">
+<a href="../../index.html#projects">Selected work</a>
+<a href="../../index.html#timeline">Experience</a>
+<a href="../../index.html#gallery">Gallery</a>
+<a href="../../index.html#contact">Contact</a>
+<a class="lang" lang="zh-CN" href="../../zh/pages/projects/swerve.html">中文</a>
+<button type="button" class="theme-switch" aria-label="Dark mode" title="Switch theme">☾</button>
+</nav>
+</header>
+<main id="main">
+<article class="detail detail-infantry">
+<a class="back" href="../../index.html#projects">Selected work</a>
+<small>2022 <span> / </span> Swerve drivetrain</small>
+<h1>RoboMaster 2022 Swerve Infantry Robot</h1>
+<p class="abstract">A carbon-fiber swerve chassis with in-wheel drive and independent steering.</p>
+<figure>
+<img src="../../assets/images/standard2022wide.jpg" alt="RoboMaster 2022 Swerve Infantry Robot">
+</figure>
+<section class="split">
+<h2>Mobility</h2>
+<p>The carbon-fiber platform weighs 17 kg including the battery and referee system. Its suspension and swerve modules allow it to climb a 35° incline.</p>
+</section>
+<section>
+<h2>Hardware and testing</h2>
+<figure>
+<video poster="../../assets/images/video-covers/2022舵轮.jpg" controls preload="none" aria-label="Motion test" src="../../assets/videos/2022舵轮.mp4">
+</video>
+<figcaption>Motion test</figcaption>
+</figure>
+<div class="match-gallery">
+<figure>
+<a href="../../assets/images/infantry/main.jpg">
+<img src="../../assets/images/infantry/main.jpg" alt="Robot assembly" loading="lazy">
+</a>
+<figcaption>Robot assembly</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/infantry/infantry_swerve_weight.jpg">
+<img src="../../assets/images/infantry/infantry_swerve_weight.jpg" alt="Weighing the swerve module" loading="lazy">
+</a>
+<figcaption>Weighing the swerve module</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/infantry/infantry_sw.jpg">
+<img src="../../assets/images/infantry/infantry_sw.jpg" alt="Mechanical CAD" loading="lazy">
+</a>
+<figcaption>Mechanical CAD</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/infantry/Swerve Standard.png">
+<img src="../../assets/images/infantry/Swerve Standard.png" alt="Swerve chassis design" loading="lazy">
+</a>
+<figcaption>Swerve chassis design</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/infantry/2022云台.jpg">
+<img src="../../assets/images/infantry/2022云台.jpg" alt="2022 gimbal" loading="lazy">
+</a>
+<figcaption>2022 gimbal</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/infantry/gimbal_close_view.jpg">
+<img src="../../assets/images/infantry/gimbal_close_view.jpg" alt="Gimbal assembly" loading="lazy">
+</a>
+<figcaption>Gimbal assembly</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/infantry/infantry outdoor.JPG">
+<img src="../../assets/images/infantry/infantry outdoor.JPG" alt="Field test" loading="lazy">
+</a>
+<figcaption>Field test</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/infantry/infantry_swerve.jpg">
+<img src="../../assets/images/infantry/infantry_swerve.jpg" alt="Swerve module" loading="lazy">
+</a>
+<figcaption>Swerve module</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/infantry/2022舵轮底部.jpg">
+<img src="../../assets/images/infantry/2022舵轮底部.jpg" alt="Chassis underside" loading="lazy">
+</a>
+<figcaption>Chassis underside</figcaption>
+</figure>
+</div>
+</section>
+</article>
+</main>
+<footer>
+<span>© 2026 Tony Yuan</span>
+<a href="#main">Back to top</a>
+</footer>
 </body>
 </html>

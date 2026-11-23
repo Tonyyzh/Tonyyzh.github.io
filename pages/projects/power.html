@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight-phase GaN buck converter | Tony Yuan</title>
+<meta name="description" content="A 12 V to 1 V, 100 A supply with 93.8% reported full-load efficiency in PLECS. The simulated feedback loop recovered from a 10 A load step in 14.5 µs.">
+<script src="../../assets/js/theme.js">
+</script>
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../index.html">
+<b>TY</b> Tony Yuan</a>
+<nav aria-label="Navigation">
+<a href="../../index.html#projects">Selected work</a>
+<a href="../../index.html#timeline">Experience</a>
+<a href="../../index.html#gallery">Gallery</a>
+<a href="../../index.html#contact">Contact</a>
+<a class="lang" lang="zh-CN" href="../../zh/pages/projects/power.html">中文</a>
+<button type="button" class="theme-switch" aria-label="Dark mode" title="Switch theme">☾</button>
+</nav>
+</header>
+<main id="main">
+<article class="detail pll">
+<a class="back" href="../../index.html#more">More engineering work</a>
+<small>UCLA · ECE 188 · 2025</small>
+<h1>A 1 V, 100 A power supply</h1>
+<dl class="power-specs">
+<div>
+<dt>Conversion</dt>
+<dd>12 V → 1 V</dd>
+</div>
+<div>
+<dt>Rated load</dt>
+<dd>100 A</dd>
+</div>
+<div>
+<dt>Full-load efficiency¹</dt>
+<dd>93.8%</dd>
+</div>
+<div>
+<dt>Output ripple</dt>
+<dd>
+< 0.7 mV</dd>
+</div>
+<div>
+<dt>10 A step recovery</dt>
+<dd>14.5 µs</dd>
+</div>
+</dl>
+<small>¹ PLECS simulation, reported in Table 3. Efficiency target: 95%.</small>
+<p class="abstract">I designed and simulated a converter that steps 12 V down to 1 V for a processor-class load. The challenge was to keep that one-volt supply steady even when the current demand jumped. This PLECS simulation project earned the highest grade in the class.</p>
+<section>
+<h2>Power at the processor socket</h2>
+<p>A PC or server can distribute power at 12 V while a CPU or GPU core needs a rail near 1 V. A regulator next to the processor makes that conversion. At 1 V, a 100 W load already draws 100 A. Loss in the converter becomes heat on the board, and a sudden change in computing activity can pull the core voltage down before the regulator catches up. Those two constraints motivated the efficiency target and the load-step test.</p>
+</section>
+<section>
+<h2>Choosing the switches and magnetics</h2>
+<p>Eight phases share the current and switch 45° apart at 1 MHz per phase, so their ripple currents partially cancel. The high-side switch conducts for only about one twelfth of each cycle. I chose the EPC2204 for low output charge and the EPC2066 for low on-resistance on the longer-conducting low side.</p>
+<p>The model predicted a 17 A peak per phase. A 110 nH TDK inductor rated for 29 A saturation gave each phase current headroom. With 66 µF of output capacitance, simulated steady-state ripple stayed below 0.7 mV.</p>
+<figure>
+<a href="../../assets/images/power/power-stage.png">
+<img src="../../assets/images/power/power-stage.png" alt="Eight-phase converter in PLECS." loading="lazy">
+</a>
+<figcaption>Eight-phase converter in PLECS.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Recovery after a 10 A load step</h2>
+<p>Starting at 100 A, I switched in another 10 A of load. The voltage-mode PID loop brought the output back within 0.5 mV of its target in approximately 14.5 µs.</p>
+<figure>
+<a href="../../assets/images/power/load-step.png">
+<img src="../../assets/images/power/load-step.png" alt="Simulated output voltage during the load step (report Fig. 4)." loading="lazy">
+</a>
+<figcaption>Simulated output voltage during the load step (report Fig. 4).</figcaption>
+</figure>
+</section>
+<section>
+<h2>Where the power goes</h2>
+<p>The eight gate drivers together account for an estimated 1.6 W at 1 MHz. The report estimates another 1.43 W in the inductor windings. These losses explain why the design weighs gate charge and winding resistance alongside switch resistance.</p>
+<figure>
+<a href="../../assets/images/power/efficiency.png">
+<img src="../../assets/images/power/efficiency.png" alt="Simulated efficiency versus load current (report Fig. 5)." loading="lazy">
+</a>
+<figcaption>Simulated efficiency versus load current (report Fig. 5).</figcaption>
+</figure>
+</section>
+<a download href="../../assets/reports/ee188-converter.pdf">Download the full simulation report (PDF)</a>
+</article>
+</main>
+<footer>
+<span>© 2026 Tony Yuan</span>
+<a href="#main">Back to top</a>
+</footer>
+</body>
+</html>

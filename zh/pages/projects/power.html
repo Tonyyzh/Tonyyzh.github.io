@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八相 GaN 降压电源 | Tony Yuan</title>
+<meta name="description" content="12 V 转 1 V、100 A 降压电源，报告记录的满载仿真效率为 93.8%。负载突增 10 A 后，仿真输出约 14.5 µs 恢复。">
+<script src="../../../assets/js/theme.js">
+</script>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header>
+<a class="brand" href="../../index.html">
+<b>TY</b> Tony Yuan</a>
+<nav aria-label="导航">
+<a href="../../index.html#projects">精选项目</a>
+<a href="../../index.html#timeline">经历</a>
+<a href="../../index.html#gallery">相册</a>
+<a href="../../index.html#contact">联系</a>
+<a class="lang" lang="en" href="../../../pages/projects/power.html">EN</a>
+<button type="button" class="theme-switch" aria-label="夜间模式" title="切换主题">☾</button>
+</nav>
+</header>
+<main id="main">
+<article class="detail pll">
+<a class="back" href="../../index.html#more">其他工程作品</a>
+<small>UCLA · ECE 188 · 2025</small>
+<h1>为 1 V 负载提供 100 A 电流</h1>
+<dl class="power-specs">
+<div>
+<dt>输入 → 输出</dt>
+<dd>12 V → 1 V</dd>
+</div>
+<div>
+<dt>额定负载</dt>
+<dd>100 A</dd>
+</div>
+<div>
+<dt>满载效率¹</dt>
+<dd>93.8%</dd>
+</div>
+<div>
+<dt>输出纹波</dt>
+<dd>
+< 0.7 mV</dd>
+</div>
+<div>
+<dt>10 A 阶跃恢复</dt>
+<dd>14.5 µs</dd>
+</div>
+</dl>
+<small>¹ PLECS 仿真，取自报告表 3。设计效率目标为 95%。</small>
+<p class="abstract">我在 PLECS 中设计并仿真了一款降压电源，将 12 V 转为处理器类负载所需的 1 V，可提供 100 A 电流。难点是负载电流突然增加时，仍能把输出稳在 1 V 附近。这个纯仿真项目获得了全班最高分。</p>
+<section>
+<h2>为什么处理器旁边需要这一级电源</h2>
+<p>在 PC 或服务器中，板上可以用 12 V 配电，CPU 或 GPU 核心工作电压却可能只有 1 V 左右，因此需要在处理器附近降压。1 V 下，100 W 负载就需要 100 A 电流。转换损耗会变成板上的热量；当计算负载突然增加，稳压器还必须及时补上电流，避免核心电压下跌。这就是项目同时考察效率和瞬态恢复的原因。</p>
+</section>
+<section>
+<h2>开关管与电感怎么选</h2>
+<p>八相并联分担电流，每相以 1 MHz 开关，相邻两相错开 45°，让纹波电流部分抵消。上管每周期只导通约十二分之一，我选用输出电荷较低的 EPC2204 以减小开关损耗。下管导通时间长，选用低导通电阻的 EPC2066。</p>
+<p>仿真得到单相峰值电流约 17 A，因此选择饱和电流为 29 A 的 TDK 110 nH 电感。搭配总计 66 µF 的输出电容，仿真稳态纹波低于 0.7 mV。</p>
+<figure>
+<a href="../../../assets/images/power/power-stage.png">
+<img src="../../../assets/images/power/power-stage.png" alt="PLECS 中的八相降压电路。" loading="lazy">
+</a>
+<figcaption>PLECS 中的八相降压电路。</figcaption>
+</figure>
+</section>
+<section>
+<h2>负载突增 10 A 后的恢复过程</h2>
+<p>在原有 100 A 负载上再接入 10 A，观察输出电压跌落后如何恢复。电压模式 PID 环路在约 14.5 µs 内将输出拉回目标值的 ±0.5 mV 范围。</p>
+<figure>
+<a href="../../../assets/images/power/load-step.png">
+<img src="../../../assets/images/power/load-step.png" alt="负载阶跃期间的输出电压仿真波形（报告图 4）。" loading="lazy">
+</a>
+<figcaption>负载阶跃期间的输出电压仿真波形（报告图 4）。</figcaption>
+</figure>
+</section>
+<section>
+<h2>损耗花在哪里</h2>
+<p>在每相 1 MHz 的开关频率下，八相栅极驱动的估算损耗合计约 1.6 W，电感绕组的估算损耗约 1.43 W。因此选型时，除了开关管导通电阻，还要同时权衡栅极电荷和电感直流电阻。</p>
+<figure>
+<a href="../../../assets/images/power/efficiency.png">
+<img src="../../../assets/images/power/efficiency.png" alt="效率随负载电流的变化（报告图 5，仿真）。" loading="lazy">
+</a>
+<figcaption>效率随负载电流的变化（报告图 5，仿真）。</figcaption>
+</figure>
+</section>
+<a download href="../../../assets/reports/ee188-converter.pdf">下载完整仿真报告 (PDF)</a>
+</article>
+</main>
+<footer>
+<span>© 2026 Tony Yuan</span>
+<a href="#main">回到顶部</a>
+</footer>
+</body>
+</html>

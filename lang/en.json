@@ -17,134 +17,102 @@
     "title": "Selected Projects",
     "imgAlt": "Project image",
     "viewDetail": "View Details",
-    "items": [
-      {
-        "id": "hero",
-        "title": "RoboMaster 2024 Hero Robot",
-        "desc": "High-precision launch system, capable of launching 42 mm golf balls to a 20 × 20 cm target at 25 m with a firing rate of 2 Hz. Features an elevating sighting module and integrated laser rangefinder for real-time ballistic computation and compensation.",
-        "tags": ["Robotics", "Mechanical Design", "System Integration", "Rapid Iteration"],
-        "links": {
-          "github": "",
-          "docs": "",
-          "demo": "",
-          "ppt": ""
-        }
-      },
-      {
-        "id": "drone",
-        "title": "RoboMaster 2026 Drone",
-        "desc": "Designed a center-plate-free RoboMaster drone, delivering full 750-round payload at only 25% size and 75% weight versus the 2025 university platform average.",
-        "tags": ["Robotics", "Autonomous Navigation", "Computer Vision"],
-        "links": {
-          "github": "",
-          "docs": "",
-          "demo": "",
-          "ppt": ""
-        }
-      },
-      {
-        "id": "infantry",
-        "title": "RoboMaster 2022 Swerve Infantry Robot",
-        "desc": "Designed and built a swerve-drive infantry robot with a full carbon-fiber structure and in-wheel motors, weighing only 17 kg including battery and referee system.",
-        "tags": ["Robotics", "Combat Robotics", "Mechanical Design"],
-        "links": {
-          "github": "",
-          "docs": "",
-          "demo": "",
-          "ppt": ""
-        }
-      },
-      {
-        "id": "wheelleg",
-        "title": "Wheelleg Balance Robot",
-        "desc": "UIUC ECE Milestone Best Overall Project. Capable of carrying over 3 kg of payload, with STM32F1 and BMI088 IMU, and an integrated DC-DC power system with full circuit protection.",
-        "tags": ["Robotics", "Versatile Mobility", "Mechanical Design"],
-        "links": {
-          "github": "",
-          "docs": "",
-          "demo": "",
-          "ppt": ""
-        }
-      },
-      {
-        "id": "ongoing",
-        "title": "Ongoing Projects",
-        "desc": "Projects currently in progress or under development.",
-        "tags": ["Ongoing", "Development"]
-      },
-      {
-        "id": "gallery",
-        "title": "Project Gallery",
-        "desc": "A collection of project images and highlights.",
-        "tags": ["Gallery", "Showcase"]
-      }
-    ]
+    "hero": {
+      "title": "RoboMaster 2024 Hero Robot",
+      "desc": "High-precision launch system, capable of launching 42 mm golf balls to a 20 × 20 cm target at 25 m with a firing rate of 2 Hz. Features an elevating sighting module and integrated laser rangefinder for real-time ballistic computation and compensation",
+      "tags": ["Robotics", "Mechanical Design", "System Integration", "Rapid Iteration"]
+    },
+    "drone": {
+      "title": "RoboMaster 2026 Drone",
+      "desc": "Designed a center-plate-free RoboMaster drone,can delivering full 750-round payload at only 25% size and 75% weight vs. 2025 university platforms average.",
+      "tags": ["Robotics", "Autonomous Navigation", "Computer Vision"]
+    },
+    "infantry": {
+      "title": "RoboMaster 2022 Swerve Infantry Robot",
+      "desc": "Designed and built a swerve drive infantry robot with full carbon fiber structure with in-wheel motor, weight only 17 KG(include battery and ref system)",
+      "tags": ["Robotics", "Combat Robotics", "Mechanical Design"]
+    },
+    "wheelleg": {
+      "title": "Wheelleg Balance Robot",
+      "desc": "UIUC ECE Milestone \"Best overall project\". Capable of carrying over 3kg of payload, with STM32F1 and BMI088 IMU, integrated DCDC system with full circuit protection.",
+      "tags": ["Robotics", "Versatile Mobility", "Mechanical Design"]
+    },
+    "ongoing": {
+      "title": "Ongoing Projects",
+      "desc": "Projects currently in progress or under development.",
+      "tags": ["Ongoing", "Development"]
+    }
   },
-
+  "project1": {
+    "title": "RoboMaster: Hero Robot System",
+    "desc": "A competition-grade robot platform emphasizing reliability, serviceability, and fast iteration.<br><br>My contributions centered on mechanical subsystem design, integration, and manufacturability. I worked closely with cross-functional teammates to ensure mechanisms, wiring/packaging, and assembly workflows supported rapid debugging and match-day maintenance.",
+    "links": {
+      "github": "Code",
+      "techDoc": "Docs",
+      "demo": "Demo"
+    }
+  },
+  "project2": {
+    "title": "Humanoid / Mobile Manipulation Hardware",
+    "desc": "Hardware development for humanoid/mobile manipulation platforms.<br><br>Work included structural design, packaging, and iteration based on test feedback. Key priorities: robustness, maintainability, and efficient assembly (DFM/DFA)."
+  },
+  "project3": {
+    "title": "Mixed-Signal & Power Projects",
+    "desc": "A collection of mixed-signal IC and power-electronics related projects.<br><br>Typical workflow: define requirements → build analytical/simulation models → explore trade-offs → validate with results and documentation."
+  },
+  "projects1": {
+    "imgAlt1": "Project Detail View",
+    "imgAlt2": "Detail View 1",
+    "imgAlt3": "Detail View 2",
+    "imgAlt4": "Detail View 3"
+  },
   "opensource": {
-    "title": "Open Source Contributions",
+    "title": "Open Source & Writing",
     "btnCode": "Code",
     "btnDoc": "Docs",
-  "item1": {
-    "title": "RoboMaster 2024 Hero Robot",
-    "desc": "  ",
-    "tags": ["Robotics", "Mechanical Design", "Open Source"]
-  },
-  "item2": {
-    "title": "RoboMaster 2022 Swerve Infantry Robot",
-    "desc": "RoboMaster 2022 Swerve Infantry Robot",
-    "tags": ["Robotics", "Mechanical Design", "Open Source"]
-  },
-  "item3": {
-    "title": "RoboMaster 2026 Drone",
-    "desc": " ",
-    "tags": ["Robotics", "Mechanical Design", "Open Source"]
-  }
+    "item1": {
+      "title": "GitHub Projects",
+      "desc": "Selected repositories and engineering notes. (Update links/tags to match your public work.)",
+      "tags": ["GitHub", "Robotics", "Hardware"]
+    },
+    "item2": {
+      "title": "Course/Project Notes",
+      "desc": "Notes and documentation for coursework and engineering projects.",
+      "tags": ["Documentation", "Learning", "Engineering"]
+    },
+    "item3": {
+      "title": "Tools & Utilities",
+      "desc": "Small utilities/scripts that support day-to-day engineering workflows.",
+      "tags": ["Tools", "Automation"]
+    }
   },
   "timeline": {
- "title": "Experience & Education",
-
-  "event1": {
-    "date": "2025 – 2026",
-    "title": "M.S. Electrical Engineering · UCLA",
-    "desc": "Graduate study in Analog / Mixed-Signal IC and Power Electronics. Focus areas include CMOS PLL design and tape-out, ADC/DAC architecture, multi-phase GaN power converters, and robotics / mechatronics system integration."
-  },
-
-  "event2": {
-    "date": "Jul 2025 – Sep 2025",
-    "title": "Hardware Engineer Intern · MATRIX Robotics",
-    "desc": "Worked on mechanical design and prototyping for robotic systems, supporting mechanism development, system integration, and iterative hardware improvement."
-  },
-
-  "event3": {
-    "date": "2023 – 2024",
-    "title": "RoboMaster Team Captain · iRM-Illini Robotics",
-    "desc": "Led the RoboMaster competition team and coordinated mechanical design, manufacturing, and integration for multiple competition robots. Managed cross-team collaboration and system integration."
-  },
-
-  "event4": {
-    "date": "2022 – 2023",
-    "title": "Mechanical Team Lead · RoboMaster",
-    "desc": "Oversaw robot mechanical architecture, fabrication workflows, and subsystem integration. Responsible for manufacturability and rapid iteration during competition build cycles."
-  },
-
-  "event5": {
-    "date": "2021 – 2022",
-    "title": "Robotics System Development",
-    "desc": "Collaborated with ZJUI RoboMaster team. Designed Drone and Sentry Robot mechanical systems and supported system integration."
-  },
-
-  "event6": {
-    "date": "2020 – 2024",
-    "title": "B.S. Electrical Engineering · University of Illinois Urbana-Champaign",
-    "desc": "Undergraduate study focused on Mechanical, power electronics, and robotics engineering."
-  },
-
-  "event7": {
-    "date": "2017 – 2019",
-    "title": "FRC Robotics · Iron Maple 5516",
-    "desc": "Hands-on mechanical design and build experience for FIRST Robotics Competition robots. Early exposure to robotics engineering and team leadership."
-  }
+    "title": "Timeline",
+    "event1": {
+      "date": "2026",
+      "title": "MS ECE @ UCLA",
+      "desc": "Graduate study focused on CMOS PLL design and tape out, ADC/DAC, DCDC converter and engineering practice."
+    },
+    "event2": {
+      "date": "2025–2026",
+      "title": "Robotics Hardware Work (Humanoid / Mobile Manipulation)",
+      "desc": "Mechanical/hardware development, iteration, and integration testing."
+    },
+    "event3": {
+      "date": "2024–2025",
+      "title": "RoboMaster Competition Robotics",
+      "desc": "Mechanical design, integration, and iterative build cycles for competition robots."
+    },
+    "event4": {
+      "date": "2023–2024",
+      "title": "Engineering Projects & Coursework",
+      "desc": "Projects spanning embedded control, power electronics, and mixed-signal topics."
+    },
+    "event5": {
+      "date": "2017–2019",
+      "title": "FRC Robotics (Iron Maple 5516)",
+      "desc": "Team leadership and hands-on build experience across mechanical design and competition preparation."
+    }
   },
   "skills": {
     "title": "Tech Stack",
@@ -161,6 +129,6 @@
     "resume": "Resume"
   },
   "footer": {
-    "copyright": "© 2026 Tony Yuan | Personal Homepage"
+    "copyright": "© 2026 Yuan Zehao | Personal Homepage"
   }
 }

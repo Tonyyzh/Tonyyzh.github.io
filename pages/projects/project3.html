@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 GHz CMOS Phase-Locked Loop | Tony Yuan</title>
+<meta name="description" content="A three-term UCLA project with Professor Behzad Razavi. Our team designed a clock chip, sent it for fabrication and measured it locking at 9.99 GHz.">
+<script src="../../assets/js/theme.js">
+</script>
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../index.html">
+<b>TY</b> Tony Yuan</a>
+<nav aria-label="Navigation">
+<a href="../../index.html#projects">Selected work</a>
+<a href="../../index.html#timeline">Experience</a>
+<a href="../../index.html#gallery">Gallery</a>
+<a href="../../index.html#contact">Contact</a>
+<a class="lang" lang="zh-CN" href="../../zh/pages/projects/project3.html">中文</a>
+<button type="button" class="theme-switch" aria-label="Dark mode" title="Switch theme">☾</button>
+</nav>
+</header>
+<main id="main">
+<article class="detail pll pll-chip">
+<a class="back" href="../../index.html#more">More engineering work</a>
+<small>UCLA · 180 nm CMOS · Group 28</small>
+<h1>Building a 10 GHz clock chip</h1>
+<p class="abstract">Over three academic terms in Professor Behzad Razavi’s UCLA tape-out course, Trevor Cai and I designed a 10 GHz phase-locked loop (PLL), sent the chip layout for fabrication, and tested the returned silicon.</p>
+<p>Zehao (Tony) Yuan · Trevor Cai</p>
+<a class="button" href="../../assets/reports/10-ghz-pll-group-28.pdf" download>Download the full report (PDF · 20 pages)</a>
+<figure>
+<a href="../../assets/images/pll/wire-bonds.jpg">
+<img src="../../assets/images/pll/wire-bonds.jpg" alt="The fabricated die at the center of its package. Fine bond wires connect the chip to the package leads." loading="lazy">
+</a>
+<figcaption>The fabricated die at the center of its package. Fine bond wires connect the chip to the package leads.</figcaption>
+</figure>
+<section>
+<h2>What does a phase-locked loop do?</h2>
+<p>A processor needs a fast, steady clock so its circuits agree on when to pass data to the next stage. A phase-locked loop (PLL) generates that clock from a slower, accurate reference. In our design, a counter was meant to return one pulse for every 200 ticks of the oscillator. The loop compares that pulse with the reference and nudges the oscillator faster or slower whenever the pulse arrives late or early. With a 50 MHz reference, keeping those edges aligned would produce a 10 GHz clock.</p>
+</section>
+<section>
+<h2>Why timing matters between GPUs</h2>
+<p>NVIDIA’s NVLink connects GPUs so they can exchange data at high bandwidth. On a high-speed serial link, the transmitter needs precise timing to put each symbol on the wire, and the receiver must sample it while the signal is stable. Variation in clock-edge timing is called jitter. As symbols get shorter, the same amount of jitter consumes a larger share of the time available to read them correctly.</p>
+<p>A retimer illustrates the receiving side. It recovers timing from transitions in the incoming data, samples the symbols, then transmits them again with renewed timing for the next stretch of channel. A clock multiplier like our PLL locks to a periodic reference; a clock-and-data recovery circuit (CDR) tracks the incoming serial stream. Both solve a timing problem, but they follow different signals.</p>
+<p>
+<a href="https://www.nvidia.com/en-us/data-center/nvlink/">NVIDIA NVLink</a> · <a href="https://www.ti.com/product/DS250DF810">TI serial retimer example</a>
+</p>
+</section>
+<section>
+<h2>Why we kept the 10 GHz target</h2>
+<p>We chose one of the course’s hardest projects. As individual circuit blocks ran up against their speed limits, most groups moved to 2.4 or 5 GHz. We kept the original 10 GHz goal. At that speed a cycle lasts just 100 picoseconds: making the oscillator fast enough was only half the job. The first stage that counted its cycles also had to switch cleanly before the next one arrived.</p>
+</section>
+<section>
+<h2>What worked on the bench</h2>
+<p>The chip locked at 9.99 GHz. The surprise was the reference clock it took to get there: 33.3 MHz instead of the planned 50 MHz. Across three test points, the output tracked changes in the reference. That gave us evidence that the oscillator and the circuits that detect and correct timing errors were working together. The feedback divider effectively counted about 300 cycles for each reference tick instead of 200. We traced the most likely cause to the first high-speed divider stage; the exact failing node remains unconfirmed.</p>
+</section>
+<h2 class="pll-engineering">Circuit design and measurements</h2>
+<section>
+<h2>Choosing the operating point</h2>
+<p>A 50 MHz crystal or lab reference and an integer division ratio of 200 set the target at 10 GHz. The design called for a 9.5–10.5 GHz VCO tuning range, a loop bandwidth near 5 MHz and reference spurs below −50 dBc. The bandwidth and tuning range were design targets; the bench sweep later measured closed-loop lock at specific reference frequencies.</p>
+</section>
+<section>
+<h2>Closing the analog loop</h2>
+<p>A phase–frequency detector compares the reference clock with the divided feedback. Its UP and DOWN pulses drive a current-steering charge pump and a second-order passive filter. A 500 µA pump and an assumed VCO gain near 1 GHz/V gave a modeled phase margin of about 64°. The charge-pump layout used dummy devices and common-centroid placement where practical to limit systematic mismatch.</p>
+<figure>
+<a href="../../assets/images/pll/filter.png">
+<img loading="lazy" src="../../assets/images/pll/filter.png" alt="Fig. 6 · Modeled loop-filter response.">
+</a>
+<figcaption>Fig. 6 · Modeled loop-filter response.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Generating and dividing 10 GHz</h2>
+<p>The LC oscillator uses a 2 nH inductor and varactors. Increasing drive improves output swing, but larger transistors and buffers add capacitance and consume tuning range. The first prescaler sees the full oscillator frequency. The team selected true single-phase clock (TSPC) logic after an extracted C²MOS alternative fell short of 10 GHz. Slower divider stages could use static logic.</p>
+<div class="pll-pair">
+<figure>
+<a href="../../assets/images/pll/vco.png">
+<img loading="lazy" src="../../assets/images/pll/vco.png" alt="Fig. 8 · Simulated VCO tuning and phase noise.">
+</a>
+<figcaption>Fig. 8 · Simulated VCO tuning and phase noise.</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/pll/divider.png">
+<img loading="lazy" src="../../assets/images/pll/divider.png" alt="Fig. 10 · Extracted divider simulation at the slow corner, 11 GHz.">
+</a>
+<figcaption>Fig. 10 · Extracted divider simulation at the slow corner, 11 GHz.</figcaption>
+</figure>
+</div>
+</section>
+<section>
+<h2>From extracted layout to silicon</h2>
+<p>The extracted closed-loop simulation predicted a reference spur near −39 dBc at 10 GHz, already above the −50 dBc target. Fabrication made it possible to compare that prediction with the actual spectrum and to probe the feedback clock separately.</p>
+<div class="pll-pair">
+<figure>
+<a href="../../assets/images/pll/layout.png">
+<img loading="lazy" src="../../assets/images/pll/layout.png" alt="Fig. 13 · Annotated layout.">
+</a>
+<figcaption>Fig. 13 · Annotated layout.</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/pll/die.png">
+<img loading="lazy" src="../../assets/images/pll/die.png" alt="Fig. 14 · Fabricated die under the microscope.">
+</a>
+<figcaption>Fig. 14 · Fabricated die under the microscope.</figcaption>
+</figure>
+</div>
+<figure>
+<a href="../../assets/images/pll/spur-sim.png">
+<img loading="lazy" src="../../assets/images/pll/spur-sim.png" alt="Fig. 12 · Simulated output spectrum at 10 GHz.">
+</a>
+<figcaption>Fig. 12 · Simulated output spectrum at 10 GHz.</figcaption>
+</figure>
+</section>
+<div class="pll-pair">
+<figure>
+<a href="../../assets/images/pll/packages.jpg">
+<img src="../../assets/images/pll/packages.jpg" alt="Packaged samples." loading="lazy">
+</a>
+<figcaption>Packaged samples.</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/pll/test-boards.jpg">
+<img src="../../assets/images/pll/test-boards.jpg" alt="Group 28 test boards with RF connectors." loading="lazy">
+</a>
+<figcaption>Group 28 test boards with RF connectors.</figcaption>
+</figure>
+</div>
+<section>
+<h2>The board and the bench</h2>
+<p>The test PCB allowed the chip to run directly from a 1.8 V bench supply or from the onboard regulator fed with 5 V. Peak-to-peak supply ripple fell from approximately 12–13 mV to 5–6 mV with the regulator. The RF output and divider output could be observed separately, a distinction that became crucial when the frequency ratio was wrong.</p>
+<div class="pll-pair">
+<figure>
+<a href="../../assets/images/pll/pcb.png">
+<img loading="lazy" src="../../assets/images/pll/pcb.png" alt="Fig. 16 · Test PCB rendering.">
+</a>
+<figcaption>Fig. 16 · Test PCB rendering.</figcaption>
+</figure>
+<figure>
+<a href="../../assets/images/pll/bench.png">
+<img loading="lazy" src="../../assets/images/pll/bench.png" alt="Fig. 19 · Post-silicon measurement setup.">
+</a>
+<figcaption>Fig. 19 · Post-silicon measurement setup.</figcaption>
+</figure>
+</div>
+</section>
+<section>
+<h2>What the silicon actually did</h2>
+<p>The ratio between RF output and reference frequency stayed close to 300 at all three reported lock points. Spur spacing tracked the applied reference. At the upper point, the feedback SMA also showed 36.3 MHz. Together these observations support closed-loop lock with the wrong divide ratio. Closed-loop bandwidth was not measured.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Locked RF output</th>
+<th scope="col">Reference spur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32.7 MHz</td>
+<td>9.80 GHz</td>
+<td>−28.53 dBc</td>
+</tr>
+<tr>
+<td>33.3 MHz</td>
+<td>9.99 GHz</td>
+<td>−27.83 dBc</td>
+</tr>
+<tr>
+<td>36.3 MHz</td>
+<td>10.89 GHz</td>
+<td>−39.13 dBc</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<a href="../../assets/images/pll/spectrum.png">
+<img loading="lazy" src="../../assets/images/pll/spectrum.png" alt="Fig. 18 · Measured spectrum near the 10 GHz target.">
+</a>
+<figcaption>Fig. 18 · Measured spectrum near the 10 GHz target.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Tracing the divider discrepancy</h2>
+<p>The report identifies the first TSPC stage as the leading hypothesis. Extracted waveforms showed marginal internal swing; parasitic loading and limited regeneration in the output inverter could let the next stage miss transitions. These are candidate causes, not an isolated silicon fault. Only one of four fabricated dies was characterized in detail. A follow-up would compare the remaining dies and test prescaler regeneration margin before changing the architecture.</p>
+<figure>
+<a href="../../assets/images/pll/debug.png">
+<img loading="lazy" src="../../assets/images/pll/debug.png" alt="Fig. 20 · Simulated internal nodes used in the failure analysis.">
+</a>
+<figcaption>Fig. 20 · Simulated internal nodes used in the failure analysis.</figcaption>
+</figure>
+</section>
+<a href="../../assets/reports/10-ghz-pll-group-28.pdf" download>Download the report and all 20 figures (PDF)</a>
+</article>
+</main>
+<footer>
+<span>© 2026 Tony Yuan</span>
+<a href="#main">Back to top</a>
+</footer>
+</body>
+</html>

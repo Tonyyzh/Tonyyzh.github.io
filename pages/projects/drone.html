@@ -1,125 +1,121 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catapult Hero Robot - Yuan Zehao</title>
-
-  <script>
-    const savedTheme = localStorage.getItem('theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  </script>
-
-  <link rel="stylesheet" href="../../assets/css/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High Lift-Density Aerial Robot | Tony Yuan</title>
+<meta name="description" content="For RoboMaster 2026, our team explored an alternative to the 30-inch propellers common in recent seasons. We prioritized lift per unit area over peak hover efficiency. That let us use smaller propellers and a lighter frame while retaining power in reserve. The aircraft fits the season’s stowed dimensions without folding.">
+<script src="../../assets/js/theme.js">
+</script>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script defer src="../../assets/js/carousel.js">
+</script>
 </head>
 <body>
-  <nav>
-    <div class="container nav-container">
-      <a href="../../index.html" class="logo">
-        <span class="logo-text">Tony Yuan</span>
-        <div class="logo-dot"></div>
-      </a>
-
-      <div class="nav-actions">
-        <div class="nav-links">
-          <a href="../../index.html#projects" data-i18n="nav.projects">Projects</a>
-          <a href="../../index.html#timeline" data-i18n="nav.timeline">Timeline</a>
-          <a href="../../index.html#contact" data-i18n="nav.contact">Contact</a>
-        </div>
-
-        <div class="nav-controls">
-          <button class="control-btn lang-toggle" aria-label="Toggle Language">中文</button>
-          <button class="control-btn theme-toggle" aria-label="Toggle Theme">
-            <i class="fas fa-sun sun-icon"></i>
-            <i class="fas fa-moon moon-icon"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <section class="section-padding">
-    <div class="container">
-      <div class="card" style="padding: 40px;">
-
-        <!-- <div class="image-grid">
-          <img src="../../assets/images/TGL-T.jpg" alt="The Great Lakes team photo 1">
-          <img src="../../assets/images/TGL-G.jpg" alt="The Great Lakes team photo 2">
-          <img src="../../assets/images/TGL-L.jpg" alt="The Great Lakes team photo 3">
-        </div> -->
-
-        <h2 data-i18n="projects.drone.title">RoboMaster 2026 Drone Robot</h2>
-
-        <img
-          src="../../assets/images/drone2025/1.png"
-          alt="RoboMaster 2026 Drone Robot"
-          class="project-img"
-        >
-
-                <img
-          src="../../assets/images/drone2025/2.png"
-          alt="RoboMaster 2026 Drone Robot"
-          class="project-img"
-        >
-
-                <img
-          src="../../assets/images/drone2025/3.png"
-          alt="RoboMaster 2026 Drone Robot"
-          class="project-img"
-        >
-
-                <img
-          src="../../assets/images/drone2025/4.png"
-          alt="RoboMaster 2026 Drone Robot"
-          class="project-img"
-        >
-
-        <!-- <div class="image-grid">
-          <img src="../../assets/images/hero-gen2/transparent1.jpg" alt="Hero CAD view 1">
-          <img src="../../assets/images/hero-gen2/transparent2.jpg" alt="Hero CAD view 2">
-          <img src="../../assets/images/hero-gen2/transparent3.jpg" alt="Hero CAD view 3">
-          <img src="../../assets/images/hero-gen2/transparent4.png" alt="Hero CAD view 4">
-          <img src="../../assets/images/hero-gen2/transparent5.png" alt="Hero CAD view 5">
-          <img src="../../assets/images/hero-gen2/transparent6.jpg" alt="Hero CAD view 6">
-        </div> -->
-
-        <div style="max-width: 900px; margin: 30px auto; line-height: 1.8; color: var(--text-muted);">
-          <p data-i18n="projects.drone.desc">
-            This project focuses on the mechanical architecture and system integration of a RoboMaster Drone-class robot.
-            I was responsible for key mechanical subsystems, packaging, manufacturability-oriented iteration, and competition-oriented
-            integration, with an emphasis on structural stiffness, maintainability, and fast turnaround during testing and matches.
-          </p>
-        </div>
-
-
-        <div class="publish-links-wrapper" style="margin-top: 40px;">
-          <div class="publish-links">
-            <!-- <a href="#" target="_blank" class="publish-link github">
-              <i class="fab fa-github"></i>
-              <span data-i18n="project1.links.github">Code</span>
-            </a> -->
-
-            <a href="../../assets/files/无人机参数.docx" target="_blank" class="publish-link">
-              <i class="fas fa-file-pdf"></i>
-              <span data-i18n="project1.links.techDoc">Documentation</span>
-            </a>
-
-            <!-- <a href="#" target="_blank" class="publish-link bilibili">
-              <i class="fas fa-video"></i>
-              <span data-i18n="project1.links.demo">Demo</span>
-            </a> -->
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <footer data-i18n="footer.copyright">© 2026 Yuan Zehao | Personal Homepage</footer>
-
-  <script src="../../assets/js/i18n.js"></script>
-  <script src="../../assets/js/main.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../index.html">
+<b>TY</b> Tony Yuan</a>
+<nav aria-label="Navigation">
+<a href="../../index.html#projects">Selected work</a>
+<a href="../../index.html#timeline">Experience</a>
+<a href="../../index.html#gallery">Gallery</a>
+<a href="../../index.html#contact">Contact</a>
+<a class="lang" lang="zh-CN" href="../../zh/pages/projects/drone.html">中文</a>
+<button type="button" class="theme-switch" aria-label="Dark mode" title="Switch theme">☾</button>
+</nav>
+</header>
+<main id="main">
+<article class="detail detail-drone">
+<a class="back" href="../../index.html#projects">Selected work</a>
+<small>2026 <span> / </span> Airframe design</small>
+<h1>High Lift-Density Aerial Robot</h1>
+<p class="abstract">For RoboMaster 2026, our team explored an alternative to the 30-inch propellers common in recent seasons. We prioritized lift per unit area over peak hover efficiency. That let us use smaller propellers and a lighter frame while retaining power in reserve. The aircraft fits the season’s stowed dimensions without folding.</p>
+<dl class="power-specs">
+<div>
+<dt>Wheelbase</dt>
+<dd>600 mm</dd>
+</div>
+<div>
+<dt>Overall dimensions</dt>
+<dd>869.1 × 869.1 × 745 mm</dd>
+</div>
+<div>
+<dt>Bare airframe</dt>
+<dd>4.82 kg</dd>
+</div>
+<div>
+<dt>With battery at inspection</dt>
+<dd>8.34 kg</dd>
+</div>
+<div>
+<dt>Takeoff mass with competition payload</dt>
+<dd>10.8 kg</dd>
+</div>
+</dl>
+<p>The bare mass excludes the battery and competition payload. The reported configuration excludes vision, navigation, referee laser detection and UWB modules. The team also omitted the light strip due to the project schedule.</p>
+<figure class="carousel" aria-label="High Lift-Density Aerial Robot">
+<div class="slide">
+<img src="../../assets/images/great-lakes-2026.png" alt="High Lift-Density Aerial Robot · 1" loading="lazy">
+</div>
+<div class="slide" hidden>
+<img src="../../assets/images/drone2025/1.png" alt="High Lift-Density Aerial Robot · 2" loading="lazy">
+</div>
+<div class="slide" hidden>
+<img src="../../assets/images/drone2025/2.png" alt="High Lift-Density Aerial Robot · 3" loading="lazy">
+</div>
+<div class="slide" hidden>
+<img src="../../assets/images/drone2025/3.png" alt="High Lift-Density Aerial Robot · 4" loading="lazy">
+</div>
+<div class="slide" hidden>
+<img src="../../assets/images/drone2025/4.png" alt="High Lift-Density Aerial Robot · 5" loading="lazy">
+</div>
+<button type="button" data-step="-1" aria-label="Previous image">‹</button>
+<button type="button" data-step="1" aria-label="Next image">›</button>
+<output aria-live="polite">1 / 5</output>
+</figure>
+<section class="split">
+<h2>Design approach</h2>
+<p>The structural design report follows a change in layout: instead of building around a conventional center plate, the design treats the frame, onboard equipment and propeller guards as one packaging problem. Each decision about space also affects weight and the room available to neighboring components.</p>
+</section>
+<section class="split">
+<h2>Designing for transport</h2>
+<div>
+<p>Folding arms would solve the storage problem but add a deployment step at each move. The team chose a fixed frame measuring 869.1 × 869.1 × 745 mm. That left room inside the inspection envelope and made the assembled aircraft easier to handle between the workshop and the venue.</p>
+</div>
+</section>
+  <section class="split">
+<h2>What gets replaced after a hard landing</h2>
+<div>
+<p>The report groups parts by the consequences of failure. The main frame and arm roots are permanent load-bearing members. Landing gear and propeller guards are replaceable assemblies with their own removal paths. Smaller perimeter connectors are sacrificial parts. This gives a technician a defined repair unit and helps preserve the expensive central frame.</p>
+</div>
+</section>
+  <section class="split">
+<h2>Reading the propulsion data</h2>
+<div>
+<p>The team compared motor and propeller combinations using lift and electrical input power. The workbook keeps the paired measurements so readers can compare the power needed at the same lift. The structural report also separates the bare aircraft from its inspection configuration: the battery accounts for the difference between those two weigh-ins.</p>
+</div>
+</section>
+<section class="split">
+<h2>Team credits</h2>
+<div>
+<p>Mechanical structure design · Tony Yuan</p>
+<p>Assembly and flight tuning · 黄镇东</p>
+<p>Gimbal design and testing · 陈宝泽</p>
+<p>I developed the mechanical design overseas while teammates in China assembled the aircraft and verified it in flight. This was the first season The Great Lake fielded its full lineup, with support from its member schools and the North American RoboMaster community.</p>
+<a href="../../assets/reports/aerial-project-note.pdf" download>Download the project summary (PDF, English)</a>
+<p>
+<a href="../../assets/reports/motor-efficiency.xlsx" download>Motor and propeller comparison data (XLSX)</a>
+</p>
+<p>RoboMaster · 1938251</p>
+<small>Structural design report · Preview 1.1 · July 2026</small>
+</div>
+</section>
+</article>
+</main>
+<footer>
+<span>© 2026 Tony Yuan</span>
+<a href="#main">Back to top</a>
+</footer>
 </body>
 </html>
