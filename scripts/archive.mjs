@@ -66,6 +66,25 @@ export function heroViewsGrid(assets,t) {
   ].map(([file,en,cn])=>media(assets+'/images/hero-gen2/'+file,t(en,cn))).join('');
   return `<div class="hero-views">${views}</div>`;
 }
+export function heroComparison(assets,t) {
+  const rows = [
+    [t('Shot interval','发射间隔'),t('5 s per shot','5 秒／发'),t('0.5 s per shot with continuous ball feed','0.5 秒／发，采用连续供球')],
+    [t('Launch adjustment','发射力度调节'),null,t('Fine adjustment of launch force','增加发射力度微调')],
+    [t('Main gimbal','主云台'),null,t('Curved yaw axis and pitch-before-yaw layout for higher stiffness and a lower center of gravity','弧形 Yaw 轴，先 Pitch 后 Yaw，提高云台刚度并降低重心')],
+    [t('Auxiliary gimbal','副云台'),null,t('Liftable auxiliary gimbal and laser rangefinder for target indication and distance measurement','可升降副云台与激光测距仪，用于目标指示和测距')],
+    [t('Drivetrain','底盘'),t('Mecanum wheels','麦克纳姆轮'),t('Independently steered swerve modules','独立转向舵轮')]
+  ];
+  const photos = [
+    [assets+'/images/Hero-gen1/hero1.jpg',t('2023 · First-generation Hero','2023 · 一代英雄')],
+    [assets+'/images/hero-gen2/hero.jpg',t('2024 · Second-generation Hero','2024 · 二代英雄')]
+  ].map(([url,label]) => media(url,label)).join('');
+  const body = rows.map(([feature,first,second]) => `<tr><th scope="row">${feature}</th><td>${first ?? '—'}</td><td>${second}</td></tr>`).join('');
+  return `<section class="hero-comparison"><h2>${t('From the 2023 Hero to Gen 2','从 2023 一代到 2024 二代')}</h2>
+    <p>${t('The 2024 redesign cut the interval between shots by 90%, from 5 seconds to 0.5 seconds per shot.','2024 年改版把两发之间的间隔从 5 秒缩短到 0.5 秒，减少了 90%。')}</p>
+    <div class="hero-generations">${photos}</div>
+    <table><thead><tr><th scope="col">${t('System','项目')}</th><th scope="col">2023</th><th scope="col">2024</th></tr></thead><tbody>${body}</tbody></table>
+  </section>`;
+}
 function heroDetails(assets,t) {
   return `<section><h2>${t('Designing around the field','从赛场规则到整机布局')}</h2><p>${t('The 2024 field gave the Hero less space in the supply zone than the previous season. The robot had to fit its starting envelope, move across ramps and carry its equipment on a tall chassis. The team packaged the machine on a 740 × 590 mm base. It started at 550 mm high and extended to 1,180 mm.','2024 赛季缩小了补给区。英雄既要满足初始尺寸限制，又要在展开后保持机动性，并能通过场地斜坡。最终底盘占地 740 × 590 mm，整机初始高度 550 mm，展开后高 1,180 mm。')}</p>${media(assets+'/images/hero-gen2/assembled-report.jpg',t('Assembled robot in the team’s technical report, p. 9.','团队技术报告第 9 页的整机视图。'))}</section>
   <section><h2>${t('Keeping a tall robot stable','高重心底盘的稳定性')}</h2><p>${t('Four independently steered wheels let the robot translate and turn at the same time. Its high center of mass made abrupt direction changes a concern. The controls team limited chassis motion commands, and the mechanical team checked clearance at the front, rear and midpoint of the base. The report records a climb above 25° in testing.','四个独立舵轮允许底盘在平移的同时转向。整机重心较高，急变向容易失稳，因此电控组对底盘运动指令作了限制。机械设计则要兼顾车头、车尾和底盘中部的通过性。报告记录的实测爬坡角度超过 25°。')}</p><p>${t('The July 1 V2.3 milestone brought the complete assembly together with the final chassis for integration testing. The photos and driving video below show the frame, a steering module and the assembled base at different stages.','7 月 1 日的 V2.3 版本进入整机装配测试，与最终版底盘联调。下面的实物照片和行驶视频分别记录了骨架、单个舵轮模块与底盘总成。')}</p></section>`;

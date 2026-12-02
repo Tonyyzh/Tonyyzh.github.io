@@ -89,3 +89,11 @@ main:has(> .season-gallery){width:calc(100% - clamp(24px,5vw,96px))}
 .detail .season-video figure{margin:0}
 .season-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:black}
 @media(max-width:650px){.season-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.season-video{grid-template-columns:1fr}}
+
+.hero-generations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0}
+.detail .hero-generations figure{margin:0}
+.detail .hero-generations img{aspect-ratio:4/3;width:100%;max-height:none}
+.hero-comparison table{width:100%;border-collapse:collapse;font-size:clamp(.875rem,1.6vw,1rem);text-align:start}
+.hero-comparison th,.hero-comparison td{padding:.65rem .5rem;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.hero-comparison th[scope="row"]{width:24%}
+.hero-comparison td:nth-child(2){width:26%}
