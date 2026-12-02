@@ -5,17 +5,26 @@ function video(url,label) {
   const poster=url.slice(0,url.indexOf('/assets/')+7)+'/images/video-covers/'+url.split('/').pop().replace(/\.mp4$/i,'.jpg');
   return `<figure><video poster="${poster}" controls preload="none" aria-label="${label}" src="${url}"></video><figcaption>${label}</figcaption></figure>`;
 }
-export function gallery({assets,home,t},files) {
+export function gallery({assets,home,t},groups) {
+  const names={
+    official:t('Official RoboMaster photography','机甲大师官方摄影'),
+    portraits:t('Robot portraits','机器人定妆照'),
+    venue:t('Teams and the arena','队伍与赛场'),
+    pit:t('In the pits','赛场维修区'),
+    workshop:t('Workshop and testing','备赛与调试'),
+    video:t('Competition videos','比赛视频')
+  };
   const base=assets+'/images/gallery/2024 UC/';
-  const images=files.filter(f=>f.endsWith('.jpg'));
-  const movies=files.filter(f=>f.endsWith('.mp4'));
-  const interval=Math.ceil(images.length/movies.length);
-  const galleryItems=images.map((f,i)=>{
-    const movie=i%interval===0?movies[Math.floor(i/interval)]:null;
-    const clip=movie?video(base+movie,movie.replace('.mp4','')):'';
-    return clip+`<a href="${base+f}"><img loading="lazy" src="${assets}/images/gallery-thumbs/${f}" alt="${t('2024 season photo','2024 赛季照片')} ${i+1}"></a>`;
+  const clips=[t('Engineer demonstration inspection','工程示教检录'),t('Engineer demonstration','工程示教'),t('Hero robot','英雄机器人')];
+  const sections=Object.entries(groups).map(([key,files])=>{
+    const items=files.map((file,i)=>{
+      if(key==='video') return video(base+file,clips[i]);
+      return `<a href="${base+file}"><img loading="lazy" src="${assets}/images/gallery-thumbs/${file}" alt="${names[key]} · ${i+1}"></a>`;
+    }).join('');
+    return `<section id="${key}"><h2>${names[key]}</h2><div class="season-grid season-${key}">${items}</div></section>`;
   }).join('');
-  return `<article class="detail"><a class="back" href="${home}#gallery">RoboMaster</a><small>The Great Lake / 2024</small><h1>${t('RoboMaster gallery','RoboMaster 赛事相册')}</h1><p class="abstract">${t('Team portraits, the preparation space and competition days at the 2024 University Championship.','从中加备赛场地到大学生超级对抗赛现场，记录五大湖联队 2024 赛季。')}</p><img class="fleet-banner" src="${assets}/images/lake-fleet.jpg" alt="The Great Lake · 2024"><div class="archive-grid">${galleryItems}</div></article>`;
+  const links=Object.keys(groups).map(key=>`<a href="#${key}">${names[key]}</a>`).join('');
+  return `<article class="detail season-gallery"><a class="back" href="${home}#gallery">RoboMaster</a><small>The Great Lake / 2024</small><h1>${t('RoboMaster gallery','RoboMaster 赛事相册')}</h1><p class="abstract">${t('Team portraits, the preparation space and competition days at the 2024 University Championship.','从中加备赛场地到大学生超级对抗赛现场，记录五大湖联队 2024 赛季。')}</p><img class="fleet-banner" src="${assets}/images/lake-fleet.jpg" alt="The Great Lakes · 2024"><div class="season-links">${links}</div>${sections}</article>`;
 }
 export function projectMedia(key,{assets,t}) {
   const collections={
