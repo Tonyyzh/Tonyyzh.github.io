@@ -86,9 +86,9 @@ main:has(> .season-gallery){width:calc(100% - clamp(24px,5vw,96px))}
 .season-official img{aspect-ratio:3/2;object-fit:contain;background:var(--line)}
 .season-portraits{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .season-portraits img{aspect-ratio:1;object-fit:contain;background:white}
-.detail .season-video figure{margin:0}
-.season-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:black}
-@media(max-width:650px){.season-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.season-video{grid-template-columns:1fr}}
+.detail .season-workshop figure{margin:0}
+.season-workshop video{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:black}
+@media(max-width:650px){.season-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .hero-generations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0}
 .detail .hero-generations figure{margin:0}

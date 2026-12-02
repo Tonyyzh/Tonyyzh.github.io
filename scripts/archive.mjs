@@ -11,14 +11,17 @@ export function gallery({assets,home,t},groups) {
     portraits:t('Robot portraits','机器人定妆照'),
     venue:t('Teams and the arena','队伍与赛场'),
     pit:t('In the pits','赛场维修区'),
-    workshop:t('Workshop and testing','备赛与调试'),
-    video:t('Competition videos','比赛视频')
+    workshop:t('Workshop and testing','备赛与调试')
   };
   const base=assets+'/images/gallery/2024 UC/';
-  const clips=[t('Engineer demonstration inspection','工程示教检录'),t('Engineer demonstration','工程示教'),t('Hero robot','英雄机器人')];
+  const clips={
+    '工程示教检录.mp4':t('Engineer demonstration setup test','工程机器人示教检录测试'),
+    '工程示教.mp4':t('Engineer demonstration test','工程机器人示教测试'),
+    'hero.mp4':t('Hero robot test','英雄机器人测试')
+  };
   const sections=Object.entries(groups).map(([key,files])=>{
     const items=files.map((file,i)=>{
-      if(key==='video') return video(base+file,clips[i]);
+      if(file.endsWith('.mp4')) return video(base+file,clips[file]);
       return `<a href="${base+file}"><img loading="lazy" src="${assets}/images/gallery-thumbs/${file}" alt="${names[key]} · ${i+1}"></a>`;
     }).join('');
     return `<section id="${key}"><h2>${names[key]}</h2><div class="season-grid season-${key}">${items}</div></section>`;
